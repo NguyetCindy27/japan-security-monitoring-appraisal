@@ -67,11 +67,12 @@ pres.addSection({ title: "Đặt vấn đề" });
   card(s, 0.5, 3.6, 4.4, 1.35, "a", "Doanh nghiệp đầu tư",
     "Tập đoàn công nghệ Việt Nam mô phỏng, đã có dịch vụ giám sát an ninh mạng trong nước. Số liệu thị trường có dẫn nguồn; thông số còn lại là giả định, kiểm tra bằng độ nhạy.", { size: 12 });
   const rows = [
-    [th("Phạm vi"), th("Giá trị")],
+    [{ text: "Phạm vi thẩm định", options: { colspan: 2, bold: true, color: "FFFFFF", fill: { color: HEX.navy } } }],
     ["Trần vốn toàn dự án", "15 tỷ đồng trong 3 năm"],
     ["Đợt đầu (thí điểm)", "≤ 5 tỷ đồng, 12 tháng, 1 đối tác Nhật"],
     ["Vai trò nhóm vận hành tại Việt Nam", "Nhận cảnh báo, phân tích, xử lý ban đầu; hỗ trợ kỹ thuật hồ sơ đánh giá SCS"],
-    ["Quy ước khách hàng", "1 khách hàng quy đổi = 50 người dùng (bậc 50 máy của SOC99)"],
+    [{ text: "Quy ước tính", options: { colspan: 2, bold: true, color: "FFFFFF", fill: { color: HEX.navy } } }],
+    ["Khách hàng", "1 khách hàng quy đổi = 50 người dùng (bậc 50 máy của SOC99)"],
     ["Dòng tiền", "Theo tháng, 36 tháng, trước thuế; thu bằng yên, chi bằng đồng"],
   ];
   s.addTable(rows, { x: 5.1, y: 1.15, w: 4.4, colW: [1.55, 2.85], fontFace: "Arial", fontSize: 11, valign: "middle", margin: 0.06, border: { type: "solid", pt: 0.5, color: "D9D9D9" }, objectName: "scope" });
