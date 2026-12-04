@@ -58,13 +58,7 @@ body.push(B("Đối tác Nhật là đầu mối quan hệ với khách hàng; t
 body.push(B("Dòng tiền tính theo tháng trong 36 tháng, bằng đồng, trước thuế thu nhập doanh nghiệp. Doanh thu nhận bằng yên."));
 body.push(B("\"Khách hàng quy đổi\" là đơn vị tính số khách trong mô hình: 1 khách hàng quy đổi tương ứng 1 khách hàng cuối quy mô khoảng 50 người dùng (mỗi người dùng 1 máy), theo bậc giá 50 máy của dịch vụ SOC99. Số khách hàng trong báo cáo đều tính theo đơn vị này; \"gói\" và \"dịch vụ\" chỉ dùng cho sản phẩm thực tế trên thị trường, \"máy\" chỉ dùng khi nói về bậc giá."));
 
-body.push(H1("2. Sàng lọc phương án: vì sao không chọn trung tâm dữ liệu tại Malaysia"));
-body.push(P("Trước khi chọn hướng giám sát an ninh mạng cho thị trường Nhật, phương án đầu tư trung tâm dữ liệu tại Malaysia đã được xem xét và loại, vì chính sách của cả Malaysia và Mỹ đều bất lợi cho nhà đầu tư Việt Nam."));
-body.push(B("Malaysia đã hạn chế phê duyệt trung tâm dữ liệu mới không phục vụ AI, do lo ngại điện và nước; Thủ tướng xác nhận ngày 24/2/2026 [17]."));
-body.push(B("Từ 19/11/2026, Mỹ yêu cầu giấy phép khi đưa chip tiên tiến vào Malaysia, Indonesia, Singapore, Thái Lan và Brazil; doanh nghiệp có trụ sở tại Mỹ được miễn nếu báo cáo [18]. Một nhà vận hành Việt Nam không có lợi thế này."));
-body.push(B("Quy mô vốn của một trung tâm dữ liệu vượt xa trần 15 tỷ đồng của câu hỏi đầu tư."));
-
-body.push(H1("3. Bối cảnh thị trường Nhật"));
+body.push(H1("2. Bối cảnh thị trường Nhật"));
 body.push(P("Doanh nghiệp vừa và nhỏ Nhật có rủi ro thật nhưng phần lớn chưa tự chi tiền cho bảo mật. Động lực mua đến từ khách hàng lớn, trợ cấp và hệ thống đánh giá SCS sắp vận hành."));
 body.push(B("**Rủi ro.** Năm 2025 Nhật có 226 vụ mã độc tống tiền được báo cáo, 143 vụ ở doanh nghiệp vừa và nhỏ (DNNVV). Trong 92 vụ có trả lời về đường vào, 66,3% qua thiết bị VPN và 20,7% qua máy tính từ xa [1]. 46/89 đơn vị trả lời ghi nhận chi phí điều tra và khôi phục từ 10 triệu yên trở lên [2]."));
 body.push(B("**Otasuketai¹.** Đây là chương trình của IPA (Cơ quan Thúc đẩy Công nghệ thông tin Nhật Bản) đăng ký các dịch vụ an ninh mạng trọn gói do doanh nghiệp tư nhân cung cấp cho doanh nghiệp vừa và nhỏ, gồm giám sát, đầu mối tư vấn, xử lý sự cố tại chỗ và bảo hiểm cơ bản. Hiện có 96 dịch vụ được đăng ký [7][8]. Khoảng 7% doanh nghiệp vừa và nhỏ biết đến dịch vụ và khoảng 2% đã dùng [3]."));
@@ -74,16 +68,16 @@ body.push(B("**Cạnh tranh.** IPA đang thử nghiệm miễn phí \"loại hì
 body.push(NOTE("¹ Otasuketai: tên chương trình, giữ nguyên cách đọc tiếng Nhật; nghĩa là \"đội hỗ trợ\". ² Đây là hệ thống đánh giá tự nguyện, không phải xếp hạng doanh nghiệp; nhóm vận hành tại Việt Nam chỉ hỗ trợ kỹ thuật chuẩn bị tài liệu và bằng chứng, không cấp hay xác nhận mức đánh giá."));
 
 
-body.push(H1("4. Dữ liệu và phương pháp"));
+body.push(H1("3. Dữ liệu và phương pháp"));
 body.push(P("Mô hình đi theo 6 bước, mỗi bước dùng số liệu có nguồn; thông số chưa có nguồn được đánh dấu trong file Excel và chạy độ nhạy."));
 body.push(N("**Nhu cầu:** khảo sát 4.191 doanh nghiệp vừa và nhỏ của IPA [3], thống kê mã độc tống tiền của cảnh sát Nhật [1], số doanh nghiệp theo quy mô [9][10]."));
 body.push(N("**Giá bán:** 96 dịch vụ Otasuketai trên trang so sánh và danh sách của IPA [7][8]; suy ra giá thầu phụ từ phần phí vận hành giám sát."));
-body.push(N("**Chi phí nhân sự:** lương từ tin tuyển dụng và báo cáo lương tại Việt Nam, lương nhóm nghề tại Nhật [19][20][21][22]; cộng bảo hiểm bắt buộc, kinh phí công đoàn, phụ cấp làm đêm [16]."));
+body.push(N("**Chi phí nhân sự:** lương từ tin tuyển dụng và báo cáo lương tại Việt Nam, lương nhóm nghề tại Nhật [17][18][19][20]; cộng bảo hiểm bắt buộc, kinh phí công đoàn, phụ cấp làm đêm [16]."));
 body.push(N("**Năng lực một vị trí trực 24/7:** chưa có số đo trực tiếp, nên suy ra từ giá và lương tại Nhật."));
 body.push(N("**Dòng tiền:** tính theo tháng trong 36 tháng, doanh thu bằng yên quy đổi theo tỷ giá Vietcombank [15], chi phí bằng đồng."));
 body.push(N("**Kịch bản và độ nhạy:** 3 kịch bản bất lợi, cơ sở, thuận lợi đổi đồng thời giá, tỷ giá, số khách, năng lực vị trí trực, lương và chi phí; thêm bảng số khách hàng quy đổi hòa vốn theo giá thầu phụ, năng lực và tỷ giá."));
 
-body.push(H1("5. Nhu cầu theo nhóm doanh nghiệp"));
+body.push(H1("4. Nhu cầu theo nhóm doanh nghiệp"));
 body.push(P("Nhóm doanh nghiệp vừa có khả năng tạo lợi nhuận cao nhất cho nhà thầu phụ Việt Nam; nhóm tầm trung trả nhiều hơn mỗi khách nhưng cạnh tranh gắt và thiếu số liệu."));
 body.push(table(
   ["Nhóm", "Số doanh nghiệp", "Động lực mua", "Vai trò nhóm vận hành tại Việt Nam", "Ưu tiên"],
@@ -97,7 +91,7 @@ body.push(table(
 body.push(NOTE("Nguồn số doanh nghiệp: [9], [10]. Lợi nhuận ròng bình quân trên mỗi lao động năm 2023: doanh nghiệp tầm trung 6,03 triệu yên, DNNVV 1,46 triệu yên [11], tức khả năng chi trả chênh nhau khoảng 4 lần."));
 body.push(P("Tỷ lệ số vụ mã độc tống tiền được báo cáo trên tổng số doanh nghiệp ở nhóm lớn và tầm trung cao hơn ở DNNVV khoảng 145 lần. Đây là tỷ lệ vụ được báo cáo, không phải xác suất bị tấn công, vì doanh nghiệp nhỏ có thể ít báo cáo hơn."));
 
-body.push(H1("6. Giá thị trường và giá thầu phụ"));
+body.push(H1("5. Giá thị trường và giá thầu phụ"));
 body.push(P("Giá bán dịch vụ Loại 1 bị ép bởi mức trần, nên khoản dành cho vận hành giám sát rất mỏng; giá thầu phụ hợp lý nằm trong khoảng 8.000–12.000 yên cho mỗi khách hàng quy đổi (50 người dùng)."));
 body.push(B("17/33 dịch vụ giám sát mạng Loại 1 lấy đúng mức trần 10.000 yên/tháng. Phí ban đầu dao động 0–500.000 yên, trung vị 240.000 yên (thiết bị UTM, khảo sát, lắp đặt) [8]."));
 body.push(B("Giám sát thiết bị đầu cuối: 500–2.000 yên/máy/tháng, trung vị 1.800 yên [7]."));
@@ -110,22 +104,22 @@ body.push(table(
 body.push(gap());
 body.push(P("Đối tác Nhật giữ một phần cho bán hàng và chăm sóc khách hàng, nên mô hình giả định nhóm vận hành tại Việt Nam nhận 40–60% phần vận hành, tức 8.000–12.000 yên mỗi khách hàng quy đổi. Với hồ sơ đánh giá SCS, dịch vụ chẩn đoán mức ★ của một công ty Nhật có giá 500.000 yên trong 4–6 tuần [14]; mô hình giả định nhóm vận hành tại Việt Nam nhận 20–40% cho phần kỹ thuật."));
 
-body.push(H1("7. Nhân sự và chi phí"));
+body.push(H1("6. Nhân sự và chi phí"));
 body.push(P("Chi phí tham chiếu của một chuyên viên giám sát cấp 1 tại Việt Nam bằng khoảng 27% mức tham chiếu của nhóm nghề vận hành và quản lý CNTT tại Nhật (2 nhóm không cùng chức danh); nhưng phần chi phí cố định của nhóm vận hành (cấp 2, điều phối song ngữ, quản lý, công cụ) là thứ khiến dự án cần nhiều khách hàng quy đổi mới hòa vốn."));
 body.push(table(
   ["Vị trí", "Lương gộp cơ sở (triệu đồng/tháng)", "Khoảng dùng trong kịch bản", "Nguồn"],
-  [["Chuyên viên giám sát cấp 1", "16", "14–18", "Viettel Cyber Security Tier 1: 14–21 [20]; CareerLink, SOC: 10–20 [21]"],
-   ["Chuyên viên phân tích cấp 2, trưởng ca", "35", "30–40", "CareerLink, 3–5 năm: 25–40 [21]"],
+  [["Chuyên viên giám sát cấp 1", "16", "14–18", "Viettel Cyber Security Tier 1: 14–21 [18]; CareerLink, SOC: 10–20 [19]"],
+   ["Chuyên viên phân tích cấp 2, trưởng ca", "35", "30–40", "CareerLink, 3–5 năm: 25–40 [19]"],
    ["Điều phối viên song ngữ Việt – Nhật", "35", "30–40", "Giả định, chưa đo"],
-   ["Quản lý (0,5 người)", "60", "55–65", "ITviec 2024–2025, trung vị 60,6 [22]"]],
+   ["Quản lý (0,5 người)", "60", "55–65", "ITviec 2024–2025, trung vị 60,6 [20]"]],
   [2300, 1900, 1700, 3126], [1, 2]));
 body.push(gap());
-body.push(B("Tổng chi phí sử dụng lao động = lương × 14/12 tháng (giả định 14 tháng lương mỗi năm) × (1 + 21,5% bảo hiểm bắt buộc + 2% kinh phí công đoàn) [16]; cấp 1 cộng thêm khoảng 10% phụ cấp làm đêm (Bộ luật Lao động 2019: làm đêm thêm ít nhất 30%, khoảng 1/3 số giờ) [23]."));
+body.push(B("Tổng chi phí sử dụng lao động = lương × 14/12 tháng (giả định 14 tháng lương mỗi năm) × (1 + 21,5% bảo hiểm bắt buộc + 2% kinh phí công đoàn) [16]; cấp 1 cộng thêm khoảng 10% phụ cấp làm đêm (Bộ luật Lao động 2019: làm đêm thêm ít nhất 30%, khoảng 1/3 số giờ) [21]."));
 body.push(B("Trong báo cáo, \"vị trí trực 24/7\" là một vị trí công việc được duy trì liên tục 8.760 giờ/năm, là đơn vị tính năng lực vận hành chứ không phải một người; tính theo giờ công cần khoảng 4,87 người, mô hình lấy 5 người (3 ca 4 kíp)."));
-body.push(B("Tại Nhật, nhóm nghề vận hành và quản lý CNTT có lương 6.098.000 yên/năm (khảo sát lương 2025, gồm làm thêm và thưởng) [19]. Cộng khoảng 16% phí bảo hiểm phía doanh nghiệp (y tế 4,925% tại Tokyo, hưu trí 9,15%, đóng góp hỗ trợ nuôi con, cùng bảo hiểm việc làm và tai nạn lao động) [24][25], một người tốn khoảng 589.000 yên/tháng, so với khoảng 160.500 yên cho chuyên viên giám sát cấp 1 tại Việt Nam."));
+body.push(B("Tại Nhật, nhóm nghề vận hành và quản lý CNTT có lương 6.098.000 yên/năm (khảo sát lương 2025, gồm làm thêm và thưởng) [17]. Cộng khoảng 16% phí bảo hiểm phía doanh nghiệp (y tế 4,925% tại Tokyo, hưu trí 9,15%, đóng góp hỗ trợ nuôi con, cùng bảo hiểm việc làm và tai nạn lao động) [22][23], một người tốn khoảng 589.000 yên/tháng, so với khoảng 160.500 yên cho chuyên viên giám sát cấp 1 tại Việt Nam."));
 body.push(B("Năng lực một vị trí trực suy ra từ giá Nhật: nếu dùng người trực tại Nhật, nhà cung cấp cần khoảng 147 khách hàng quy đổi mỗi vị trí chỉ để phần phí vận hành 20.000 yên bù lương. Mô hình lấy 100–200 khách hàng quy đổi, cơ sở 150."));
 
-body.push(H1("8. Kết quả mô hình tài chính"));
+body.push(H1("7. Kết quả mô hình tài chính"));
 body.push(P("Với 1 đối tác, dự án chỉ hoàn vốn trong 3 năm ở kịch bản thuận lợi; kịch bản cơ sở có dòng tiền lũy kế âm 9,6 tỷ đồng sau 36 tháng."));
 body.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [new ImageRun({ type: "png", data: fs.readFileSync(__dirname + "/../charts/cash_flow_vi.png"), transformation: { width: 600, height: 315 }, altText: { title: "Dòng tiền lũy kế", description: "Dòng tiền lũy kế 36 tháng theo 3 kịch bản", name: "chart" } })] }));
 body.push(NOTE("Nguồn: mô hình tài chính đi kèm, trang Dòng tiền."));
@@ -142,7 +136,7 @@ body.push(table(
 body.push(gap());
 body.push(P("\"Trên 1.000\" nghĩa là mỗi vị trí trực tăng thêm làm chi phí tăng nhiều hơn doanh thu nó mang lại. Ở kịch bản cơ sở, một vị trí trực 24/7 đạt công suất giả định (150 khách hàng quy đổi) tạo doanh thu 237 triệu đồng/tháng, biến phí 180 triệu đồng/tháng và số dư đảm phí 57 triệu đồng/tháng; phần này phải bù khoảng 216 triệu đồng chi phí cố định mỗi tháng."));
 
-body.push(H1("9. Rủi ro, giới hạn và việc cần kiểm chứng"));
+body.push(H1("8. Rủi ro, giới hạn và việc cần kiểm chứng"));
 body.push(B("**Năng lực mỗi vị trí trực** chưa có số đo trực tiếp; là biến nhạy nhất của mô hình."));
 body.push(B("**Tỷ lệ chia doanh thu với đối tác, chi phí thiết lập, công cụ, lương điều phối viên song ngữ Việt – Nhật** là giả định, đã đánh dấu và chạy độ nhạy trong mô hình."));
 body.push(B("**Tỷ lệ duy trì khách hàng sau 2 năm trợ cấp** chưa có số liệu."));
@@ -150,7 +144,7 @@ body.push(B("**Dữ liệu cá nhân:** nếu nhóm vận hành tại Việt Nam
 body.push(B("**Tỷ giá:** doanh thu bằng yên, chi phí bằng đồng; tỷ giá giảm xuống 145 đồng/yên làm số khách hàng quy đổi hòa vốn tăng từ 420 lên 600 ở giá 10.000 yên."));
 body.push(B("**Chưa đưa vào mô hình:** thuế khấu trừ tại nguồn tại Nhật và chi phí phòng ngừa rủi ro tỷ giá.")); body.push(B("**Giả định thuế:** dịch vụ xuất khẩu chịu thuế GTGT 0% tại Việt Nam nếu đáp ứng điều kiện. Tỷ lệ bảo hiểm việc làm và tai nạn lao động tại Nhật năm 2026 chưa đối chiếu với văn bản gốc, nên mức 16% là ước lượng."));
 
-body.push(H1("10. Kết luận và kiến nghị"));
+body.push(H1("9. Kết luận và kiến nghị"));
 body.push(P("**Chưa nên đầu tư theo phương án 1 đối tác Nhật với giá thầu phụ 10.000 yên cho mỗi khách hàng quy đổi (50 người dùng).** Ở kịch bản cơ sở, dự án cần tối đa 9,6 tỷ đồng và sau 36 tháng dòng tiền lũy kế vẫn âm 9,6 tỷ đồng."));
 body.push(B("Dịch vụ giám sát chỉ hòa vốn hằng tháng khi phục vụ khoảng 420 khách hàng quy đổi, tức khoảng 21.000 người dùng, trong khi với 1 đối tác dự án chỉ đạt khoảng 260 khách hàng quy đổi sau 3 năm."));
 body.push(B("Thí điểm 12 tháng cần 4,6 tỷ đồng, dưới trần 5 tỷ đồng. Rủi ro của giai đoạn thí điểm vì vậy có giới hạn, nhưng chỉ nên thí điểm khi đàm phán được các điều kiện dưới đây."));
@@ -164,9 +158,9 @@ body.push(N2("**Tháng 6:** từ 30 khách hàng quy đổi trở lên; nếu th
 body.push(N2("**Tháng 12:** nhu cầu vốn không quá 5 tỷ đồng, từ 80 khách hàng quy đổi và ít nhất 1 hồ sơ đánh giá SCS mỗi tháng; nếu không, dừng thí điểm."));
 body.push(N2("**Năm thứ 2:** chỉ giải ngân tiếp khi số dư đảm phí của mỗi vị trí trực 24/7 dương và có đối tác thứ hai."));
 body.push(N2("**Trần 15 tỷ đồng:** vượt là dừng."));
-body.push(N2("**Nhân sự đặt tại Nhật:** chỉ xét ở giai đoạn sau, tính theo lương Nhật như mục 7."));
+body.push(N2("**Nhân sự đặt tại Nhật:** chỉ xét ở giai đoạn sau, tính theo lương Nhật như mục 6."));
 
-body.push(H1("11. Nguồn"));
+body.push(H1("10. Nguồn"));
 const src = [
   ["Cục Cảnh sát Quốc gia Nhật, sách trắng 2026, chương 3", "https://www.npa.go.jp/hakusyo/r08/honbun/html/cc3314000.html"],
   ["Canon, trợ cấp cho Otasuketai năm 2026 (11/2026)", "https://canon.jp/biz/solution/smb/info/re-261124"],
@@ -184,8 +178,6 @@ const src = [
   ["Frontier Advisory, giá chẩn đoán mức ★", "https://webtan.impress.co.jp/r/prtimes/items/000000020.000121694"],
   ["VTC News, tỷ giá Vietcombank 1/8/2026", "https://vtcnews.vn/1-yen-nhat-hom-nay-1-8-2026-doi-duoc-bao-nhieu-tien-viet-nam-ar1032119.html"],
   ["MISA, tỷ lệ đóng bảo hiểm 2026", "https://amis.misa.vn/293015/muc-dong-bhxh-cua-doanh-nghiep/"],
-  ["New Straits Times, Malaysia hạn chế trung tâm dữ liệu (24/2/2026)", "https://www.nst.com.my/amp/news/nation/2026/02/1384108/updated-pm-govt-restricts-non-ai-data-centre-approvals-over-energy"],
-  ["Mayer Brown, quy định của Cục Công nghiệp và An ninh Mỹ (BIS) về chip (11/2026)", "https://www.mayerbrown.com/de/insights/publications/2026/11/bis-extends-chip-controls-to-remote-access-and-tightens-license-requirements"],
   ["Bộ Y tế, Lao động và Phúc lợi Nhật, job tag: vận hành và quản lý CNTT", "https://shigoto.mhlw.go.jp/User/Occupation/Detail/319"],
   ["Glints, tin tuyển dụng Giám sát ATTT Tier 1 của Viettel Cyber Security", "https://glints.com/vn/opportunities/jobs/bb24b93e-33a4-4a27-a09b-0df069e8af61"],
   ["CareerLink, mức lương ngành an ninh mạng (2026)", "https://www.careerlink.vn/cam-nang-viec-lam/?p=12732"],

@@ -40,8 +40,6 @@ Customer units needed to break even each month (monitoring only, year-1 pay, 158
 4. **Exchange rate risk is large.** Revenue is in yen and costs are in dong; if the rate falls from 158 to 145 VND per yen, the break-even point at 10,000 yen rises from 420 to 600 customer units.
 5. **Recommendation.** Pilot only if, before signing, the partner accepts at least 12,000 yen per customer unit and a one-month trial on real alert volumes shows one 24/7 position can serve at least 200 customer units. Then stop or continue at fixed milestones: at least 30 customer units by month 6; funding of no more than 5 bn VND, at least 80 customer units and at least one SCS document-support job a month by month 12; a positive contribution margin per position and a second partner in year 2; a hard cap of 15 bn VND.
 
-A Malaysia data-centre option was screened out before this case: Malaysia has restricted approvals for new non-AI data centres, and from November 2026 the US requires a licence to ship advanced chips to Malaysia and several other Southeast Asian countries.
-
 ## Method
 
 1. **Demand**: IPA's 2024 SME survey (4,191 firms), National Police Agency figures and SME counts by segment from Japan's SME Agency.
