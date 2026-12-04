@@ -28,7 +28,7 @@ def put(ws,ref,val,font=BLK,fmt=None,fill=None,al=None):
 
 # ---------------- Đọc trước
 rd=sheet("Đọc trước",True)
-rd.column_dimensions["A"].width=110
+rd.column_dimensions["A"].width=132
 lines=[
 ("Mô hình tài chính: Mở rộng năng lực giám sát an ninh mạng sang thị trường Nhật Bản",H1),
 ("",BLK),
@@ -67,7 +67,7 @@ for i,(t,f) in enumerate(lines,1):
 
 # ---------------- Thông số
 ts=sheet("Thông số")
-for col,w in zip("ABCDEFG",[48,16,13,13,13,15,70]): ts.column_dimensions[col].width=w
+for col,w in zip("ABCDEFG",[50,18,13,13,13,15,70]): ts.column_dimensions[col].width=w
 put(ts,"A1","Thông số và kịch bản",H1)
 put(ts,"A3","Kịch bản đang dùng (1 bất lợi, 2 cơ sở, 3 thuận lợi)",B); put(ts,"D3",2,BLUE,fill=YEL)
 hdr=["Thông số","Đơn vị","Bất lợi","Cơ sở","Thuận lợi","Đang dùng","Nguồn / ghi chú"]
@@ -172,7 +172,7 @@ def rng(name,a=2,b=M+1): return f"'Dòng tiền'!{L(a)}{R[name]}:{L(b)}{R[name]}
 # ---------------- Tóm tắt
 tt=sheet("Tóm tắt")
 wb.move_sheet("Tóm tắt",offset=-(len(wb.sheetnames)-2))
-tt.column_dimensions["A"].width=58; tt.column_dimensions["B"].width=20; tt.column_dimensions["C"].width=50
+tt.column_dimensions["A"].width=58; tt.column_dimensions["B"].width=24; tt.column_dimensions["C"].width=56
 put(tt,"A1","Kết quả chính (theo kịch bản đang chọn)",H1)
 put(tt,"A2","Kịch bản"); put(tt,"B2",f"=CHOOSE('Thông số'!$D$3,\"Bất lợi\",\"Cơ sở\",\"Thuận lợi\")",GRN)
 items=[
@@ -200,10 +200,11 @@ for m in range(1,M+1):
     c=tt.cell(row=16,column=m+1,value=f"='Dòng tiền'!{L(m+1)}{R['Dòng tiền lũy kế (VND)']}/1e9"); c.font=GRN; c.number_format=TY
 put(tt,"A15","Tháng"); put(tt,"A16","Lũy kế (tỷ đồng)")
 ch=LineChart(); ch.title="Dòng tiền lũy kế (tỷ đồng)"; ch.y_axis.title="tỷ đồng"; ch.x_axis.title="Tháng"
+ch.y_axis.title.overlay=False; ch.x_axis.title.overlay=False
 ch.add_data(Reference(tt,min_col=1,max_col=M+1,min_row=16,max_row=16),from_rows=True,titles_from_data=True)
 ch.set_categories(Reference(tt,min_col=2,max_col=M+1,min_row=15,max_row=15))
-ch.height=8; ch.width=22; ch.legend=None; ch.roundedCorners=False
-ch.x_axis.delete=False; ch.y_axis.delete=False; ch.x_axis.crosses="min"; ch.x_axis.tickLblPos="low"; ch.y_axis.number_format='0.0'; ch.y_axis.majorGridlines=None
+ch.height=10.5; ch.width=24; ch.legend=None; ch.roundedCorners=False
+ch.x_axis.delete=False; ch.y_axis.delete=False; ch.x_axis.crosses="min"; ch.x_axis.tickLblPos="low"; ch.y_axis.tickLblPos="low"; ch.y_axis.number_format='0.0'; ch.y_axis.majorGridlines=None
 if ch.title: pass
 tt.add_chart(ch,"A18")
 
