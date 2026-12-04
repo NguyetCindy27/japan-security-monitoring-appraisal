@@ -95,7 +95,7 @@ pres.addSection({ title: "Bối cảnh, dữ liệu và phương pháp" });
     T(s, [{ text: txt, options: { breakLine: true } }, { text: src, options: { fontSize: 9, color: HEX.grey } }], { x: 2.15, y: y + 0.1, w: 3.45, h: 0.9, fontSize: 11.5, valign: "middle", objectName: `stat-${i}-txt` });
   });
   card(s, 5.9, 1.15, 3.6, 3.4, "scs", "Hệ thống đánh giá SCS²",
-    bullets(["★3: 26 yêu cầu, tự đánh giá có chuyên gia xác nhận, hiệu lực 1 năm", "★4: 43 yêu cầu, đánh giá bởi bên thứ ba, hiệu lực 3 năm", "Dự kiến nhận hồ sơ từ 3/2027; ưu tiên ô tô, bán dẫn, phân phối, tài chính", "Khách hàng lớn có thể yêu cầu nhà cung ứng đạt mức ★ phù hợp"]), { size: 12 });
+    bullets(["★3: 26 yêu cầu, tự đánh giá có chuyên gia xác nhận, hiệu lực 1 năm", "★4: 43 yêu cầu, có đánh giá từ bên thứ ba, hiệu lực 3 năm", "Dự kiến nhận hồ sơ từ 3/2027; ưu tiên ô tô, bán dẫn, phân phối, tài chính", "Khách hàng lớn có thể yêu cầu nhà cung ứng đạt mức ★ phù hợp"]), { size: 12 });
   source(s, "¹ Otasuketai: chương trình của IPA đăng ký các dịch vụ an ninh mạng trọn gói cho doanh nghiệp vừa và nhỏ (nghĩa là \"đội hỗ trợ\"). ² Hệ thống đánh giá biện pháp an ninh mạng nhằm tăng cường chuỗi cung ứng; tự nguyện, không phải xếp hạng.");
   s.addNotes("Rủi ro có thật nhưng doanh nghiệp nhỏ ít tự chi tiền. Động lực mua đến từ bên ngoài: trợ cấp và yêu cầu của khách hàng lớn qua SCS.");
 }

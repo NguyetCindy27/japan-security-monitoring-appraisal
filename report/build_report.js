@@ -63,7 +63,7 @@ body.push(P("Doanh nghiệp vừa và nhỏ Nhật có rủi ro thật nhưng ph
 body.push(B("**Rủi ro.** Năm 2025 Nhật có 226 vụ mã độc tống tiền được báo cáo, 143 vụ ở doanh nghiệp vừa và nhỏ (DNNVV). Trong 92 vụ có trả lời về đường vào, 66,3% qua thiết bị VPN và 20,7% qua máy tính từ xa [1]. 46/89 đơn vị trả lời ghi nhận chi phí điều tra và khôi phục từ 10 triệu yên trở lên [2]."));
 body.push(B("**Otasuketai¹.** Đây là chương trình của IPA (Cơ quan Thúc đẩy Công nghệ thông tin Nhật Bản) đăng ký các dịch vụ an ninh mạng trọn gói do doanh nghiệp tư nhân cung cấp cho doanh nghiệp vừa và nhỏ, gồm giám sát, đầu mối tư vấn, xử lý sự cố tại chỗ và bảo hiểm cơ bản. Hiện có 96 dịch vụ được đăng ký [7][8]. Khoảng 7% doanh nghiệp vừa và nhỏ biết đến dịch vụ và khoảng 2% đã dùng [3]."));
 body.push(B("**Trợ cấp.** Khung \"thúc đẩy biện pháp bảo mật\" năm 2026 hỗ trợ 50.000–1,5 triệu yên, tối đa 1/2 phí với doanh nghiệp vừa và 2/3 với doanh nghiệp quy mô nhỏ, trong tối đa 2 năm [2]. Sau đó khách tự trả toàn bộ."));
-body.push(B("**SCS²** (hệ thống đánh giá biện pháp an ninh mạng nhằm tăng cường chuỗi cung ứng). ★3 có 26 yêu cầu, hiệu lực 1 năm, tự đánh giá có chuyên gia xác nhận; ★4 có 43 yêu cầu, hiệu lực 3 năm, đánh giá bởi bên thứ ba; ưu tiên ô tô, bán dẫn, phân phối, tài chính [4]. IPA dự kiến nhận hồ sơ từ 3/2027 [5]."));
+body.push(B("**SCS²** (hệ thống đánh giá biện pháp an ninh mạng nhằm tăng cường chuỗi cung ứng). ★3 có 26 yêu cầu, hiệu lực 1 năm, tự đánh giá có chuyên gia xác nhận; ★4 có 43 yêu cầu, hiệu lực 3 năm, có đánh giá từ bên thứ ba; ưu tiên ô tô, bán dẫn, phân phối, tài chính [4]. IPA dự kiến nhận hồ sơ từ 3/2027 [5]."));
 body.push(B("**Cạnh tranh.** IPA đang thử nghiệm miễn phí \"loại hình mới\" của Otasuketai với 15 nhà cung cấp để giúp doanh nghiệp nhỏ đạt ★3, ★4 [6]. Đã có dịch vụ giám sát dùng AI giá 500 yên/máy/tháng [7]."));
 body.push(NOTE("¹ Otasuketai: tên chương trình, giữ nguyên cách đọc tiếng Nhật; nghĩa là \"đội hỗ trợ\". ² Đây là hệ thống đánh giá tự nguyện, không phải xếp hạng doanh nghiệp; nhóm vận hành tại Việt Nam chỉ hỗ trợ kỹ thuật chuẩn bị tài liệu và bằng chứng, không cấp hay xác nhận mức đánh giá."));
 
@@ -92,7 +92,7 @@ body.push(NOTE("Nguồn số doanh nghiệp: [9], [10]. Lợi nhuận ròng bìn
 body.push(P("Tỷ lệ số vụ mã độc tống tiền được báo cáo trên tổng số doanh nghiệp ở nhóm lớn và tầm trung cao hơn ở DNNVV khoảng 145 lần. Đây là tỷ lệ vụ được báo cáo, không phải xác suất bị tấn công, vì doanh nghiệp nhỏ có thể ít báo cáo hơn."));
 
 body.push(H1("5. Giá thị trường và giá thầu phụ"));
-body.push(P("Giá bán dịch vụ Loại 1 bị ép bởi mức trần, nên khoản dành cho vận hành giám sát rất mỏng; giá thầu phụ hợp lý nằm trong khoảng 8.000–12.000 yên cho mỗi khách hàng quy đổi (50 người dùng)."));
+body.push(P("Giá bán dịch vụ Loại 1 không vượt quá mức trần, nên khoản dành cho vận hành giám sát rất mỏng; giá thầu phụ hợp lý nằm trong khoảng 8.000–12.000 yên cho mỗi khách hàng quy đổi (50 người dùng)."));
 body.push(B("17/33 dịch vụ giám sát mạng Loại 1 lấy đúng mức trần 10.000 yên/tháng. Phí ban đầu dao động 0–500.000 yên, trung vị 240.000 yên (thiết bị UTM, khảo sát, lắp đặt) [8]."));
 body.push(B("Giám sát thiết bị đầu cuối: 500–2.000 yên/máy/tháng, trung vị 1.800 yên [7]."));
 body.push(B("Doanh nghiệp 10 máy dùng dịch vụ kết hợp Loại 1: trung vị khoảng 630.000 yên năm đầu và 240.000 yên/năm từ năm thứ hai."));
