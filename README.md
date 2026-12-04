@@ -63,16 +63,15 @@ report/   Word report and PDF; build_report.js (docx)
 deck/     PowerPoint deck and PDF; build_deck.js (pptxgenjs), cf_series.json (cash-flow series from the model)
 model/    Excel model; build_model.py (openpyxl), xl_layout.py (column widths, wrapping, print setup)
 data/     Bảng giá Otasuketai 2026.csv (96 services), otasuketai_raw.py, analyze.py (price statistics)
-charts/   make_charts.py, cumulative cash-flow chart in Vietnamese and English
+charts/   cumulative cash-flow chart (PNG) in Vietnamese and English, used in the report
 ```
 
 Rebuild:
 
 ```bash
-pip install openpyxl matplotlib
+pip install openpyxl
 npm install docx pptxgenjs
 python model/build_model.py          # formulas only; open in Excel (or recalculate in LibreOffice) to see values
-python charts/make_charts.py
 node report/build_report.js "report/Báo cáo đầu tư mở rộng giám sát an ninh mạng sang Nhật Bản.docx"
 node deck/build_deck.js "deck/Slide mở rộng giám sát an ninh mạng sang Nhật Bản.pptx"
 python data/analyze.py

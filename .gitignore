@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 node_modules/
 ~$*
+
+# chart script kept on the local machine only
+charts/make_charts.py
