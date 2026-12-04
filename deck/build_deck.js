@@ -71,7 +71,7 @@ pres.addSection({ title: "Đặt vấn đề" });
     ["Trần vốn toàn dự án", "15 tỷ đồng trong 3 năm"],
     ["Đợt đầu (thí điểm)", "≤ 5 tỷ đồng, 12 tháng, 1 đối tác Nhật"],
     ["Vai trò nhóm vận hành tại Việt Nam", "Nhận cảnh báo, phân tích, xử lý ban đầu; hỗ trợ kỹ thuật hồ sơ đánh giá SCS"],
-    ["Đơn vị khách", "1 khách hàng quy đổi = 50 người dùng (bậc 50 máy của SOC99)"],
+    ["Quy ước khách hàng", "1 khách hàng quy đổi = 50 người dùng (bậc 50 máy của SOC99)"],
     ["Dòng tiền", "Theo tháng, 36 tháng, trước thuế; thu bằng yên, chi bằng đồng"],
   ];
   s.addTable(rows, { x: 5.1, y: 1.15, w: 4.4, colW: [1.55, 2.85], fontFace: "Arial", fontSize: 11, valign: "middle", margin: 0.06, border: { type: "solid", pt: 0.5, color: "D9D9D9" }, objectName: "scope" });
