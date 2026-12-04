@@ -21,9 +21,9 @@ Deliverables (Vietnamese): [investment report (PDF)](report/B%C3%A1o%20c%C3%A1o%
 
 | Scenario | Peak funding, first 12 months | Peak funding, 36 months | First month with positive net cash flow | Customer units at month 36 |
 |---|---|---|---|---|
-| Adverse | 6.4 bn VND | 17.5 bn VND | none | 131 |
+| Downside | 6.4 bn VND | 17.5 bn VND | none | 131 |
 | **Base** | **4.6 bn VND** | **9.6 bn VND** | **none** | **262** |
-| Favourable | 1.9 bn VND | 1.9 bn VND | month 9 | 434 |
+| Upside | 1.9 bn VND | 1.9 bn VND | month 9 | 434 |
 
 Customer units needed to break even each month (monitoring only, year-1 pay, 158 VND/yen):
 
@@ -49,7 +49,7 @@ A Malaysia data-centre option was screened out before this case: Malaysia has re
 3. **Staffing cost**: Vietnamese pay from job postings and salary reports, plus Japan's occupational pay data for IT operations; employer costs include 14 months' pay, 21.5% compulsory insurance, 2% union fee and a night-shift allowance.
 4. **Capacity per 24/7 position**: inferred from Japanese prices (a Japanese provider staffing in Japan needs about 147 customer units per position just to cover pay), tested at 100, 150 and 200.
 5. **Cash flow**: 36 months, monthly, in dong, before corporate income tax; revenue in yen converted at the scenario exchange rate.
-6. **Scenarios and sensitivity**: adverse, base and favourable cases change price, exchange rate, customer growth, capacity, pay and costs together; break-even grids by price, capacity and exchange rate.
+6. **Scenarios and sensitivity**: downside, base and upside cases change price, exchange rate, customer growth, capacity, pay and costs together; break-even grids by price, capacity and exchange rate.
 
 ## Limits
 

@@ -16,7 +16,7 @@ TXT = {
     "vi": dict(title="Kịch bản cơ sở chưa hoàn vốn sau 36 tháng: lũy kế −9,6 tỷ đồng", y="Dòng tiền lũy kế (tỷ đồng)", x="Tháng",
                names={"bat_loi": "Bất lợi", "co_so": "Cơ sở", "thuan_loi": "Thuận lợi"}, cap5="Trần 5 tỷ\n(12 tháng đầu)", cap15="Trần 15 tỷ", dec=","),
     "en": dict(title="Base case has not paid back after 36 months: cumulative −9.6B VND", y="Cumulative cash flow (billion VND)", x="Month",
-               names={"bat_loi": "Adverse", "co_so": "Base", "thuan_loi": "Favourable"}, cap5="5B cap\n(first 12 months)", cap15="15B cap", dec="."),
+               names={"bat_loi": "Downside", "co_so": "Base", "thuan_loi": "Upside"}, cap5="5B cap\n(first 12 months)", cap15="15B cap", dec="."),
 }
 STYLE = {"bat_loi": ("#9A9A9A", 2.0), "co_so": ("#2160C4", 3.4), "thuan_loi": ("#C4C4C4", 2.4)}
 
