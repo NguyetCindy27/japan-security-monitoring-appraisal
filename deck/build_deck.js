@@ -64,8 +64,8 @@ pres.addSection({ title: "Đặt vấn đề" });
   head(s, "1. Đặt vấn đề");
   card(s, 0.5, 1.15, 4.4, 2.3, "q", "Câu hỏi đầu tư",
     "Có nên đầu tư một khoản vốn có giới hạn để mở rộng năng lực giám sát an ninh mạng sẵn có sang Nhật, với vai trò nhà thầu phụ cho nhà cung cấp dịch vụ an ninh mạng?\n\nNếu triển khai, giá thầu phụ và số khách hàng tối thiểu để hoàn vốn là bao nhiêu?", { size: 13 });
-  card(s, 0.5, 3.6, 4.4, 1.35, "a", "Doanh nghiệp đầu tư",
-    "Tập đoàn công nghệ Việt Nam mô phỏng, đã có dịch vụ giám sát an ninh mạng trong nước. Số liệu thị trường có dẫn nguồn; thông số còn lại là giả định, kiểm tra bằng độ nhạy.", { size: 12 });
+  card(s, 0.5, 3.6, 4.4, 1.5, "a", "Mô hình hợp tác",
+    "Doanh nghiệp vừa và nhỏ ở Nhật mua gói dịch vụ của nhà cung cấp Nhật (đối tác). Đối tác bán hàng và làm việc với khách hàng; tập đoàn làm thầu phụ, giám sát 24/7 từ Việt Nam.", { size: 12 });
   const rows = [
     [{ text: "Phạm vi thẩm định", options: { colspan: 2, bold: true, color: "FFFFFF", fill: { color: HEX.navy } } }],
     ["Trần vốn toàn dự án", "15 tỷ đồng trong 3 năm"],
@@ -122,7 +122,7 @@ pres.addSection({ title: "Bối cảnh, dữ liệu và phương pháp" });
     T(s, t, { x: x + 0.68, y: y + 0.15, w: 2.05, h: 0.42, fontSize: 13, bold: true, color: C.text2, valign: "middle", objectName: `step-${i}-t` });
     T(s, d, { x: x + 0.15, y: y + 0.7, w: 2.55, h: 0.85, fontSize: 11.5, valign: "top", objectName: `step-${i}-d` });
   });
-  source(s, "Thông số chưa có nguồn trực tiếp (năng lực vị trí trực, tỷ lệ chia doanh thu, chi phí thiết lập, lương điều phối viên song ngữ Việt – Nhật) được đánh dấu trong mô hình Excel và chạy độ nhạy.");
+  source(s, "Thông số chưa có nguồn trực tiếp là giả định (năng lực vị trí trực, tỷ lệ chia doanh thu, chi phí thiết lập, lương điều phối viên song ngữ Việt – Nhật), được đánh dấu trong mô hình Excel và kiểm tra bằng phân tích độ nhạy.");
 }
 
 // 4. Nhu cầu theo nhóm ------------------------------------------------------------------------------
@@ -162,7 +162,7 @@ pres.addSection({ title: "Kết quả phân tích" });
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Kết quả phân tích" });
   head(s, "6. Chi phí nhân sự và năng lực vị trí trực");
   s.addChart(pres.charts.BAR, [{ name: "Tổng chi phí sử dụng lao động mỗi người mỗi tháng", labels: ["Chuyên viên trực tại Việt Nam", "Nhân sự vận hành CNTT tại Nhật"], values: [160500, 589000] }],
-    chartBase({ x: 0.5, y: 1.1, w: 4.6, h: 3.75, barDir: "bar", chartColors: ["2F5597", "BFCBE0"], showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "#,##0", dataLabelColor: "262626", valAxisHidden: true, valGridLine: { style: "none" },
+    chartBase({ x: 0.5, y: 1.1, w: 4.6, h: 2.35, barDir: "bar", chartColors: ["2F5597", "BFCBE0"], showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "#,##0", dataLabelColor: "262626", valAxisHidden: true, valGridLine: { style: "none" },
       showLegend: false, showTitle: true, title: "Tổng chi phí sử dụng lao động mỗi người mỗi tháng (yên)", titleFontSize: 12, titleColor: "1F3864", catAxisLabelFontSize: 11 }));
   const k = [
     ["27%", "chi phí tham chiếu tại Việt Nam so với Nhật (cấp 1 Việt Nam so với nhóm nghề vận hành CNTT Nhật, không cùng chức danh)"],
@@ -175,6 +175,8 @@ pres.addSection({ title: "Kết quả phân tích" });
     T(s, n, { x: 5.45, y, w: 1.3, h: 1.12, fontSize: 20, bold: true, color: C.accent1, valign: "middle", objectName: `k-${i}-n` });
     T(s, t, { x: 6.8, y: y + 0.08, w: 2.6, h: 0.96, fontSize: 11.5, valign: "middle", objectName: `k-${i}-t` });
   });
+  card(s, 0.5, 3.55, 4.6, 1.38, "team", "Nhóm vận hành đặt tại Việt Nam (kịch bản cơ sở)",
+    "Mỗi vị trí trực: 5 chuyên viên cấp 1. Thêm 1 chuyên viên cấp 2, 1 điều phối viên song ngữ Việt – Nhật làm giờ hành chính, 0,5 quản lý. Tổng 7,5 người từ tháng 1, 12,5 người từ tháng 20.", { size: 11, headSize: 12, top: 0.42 });
   source(s, "Lương: Viettel Cyber Security, CareerLink, ITviec; Bộ Y tế, Lao động và Phúc lợi Nhật (job tag, 6.098.000 yên/năm). Tổng chi phí sử dụng lao động gồm 14 tháng lương, bảo hiểm, phụ cấp làm đêm.");
 }
 
@@ -216,7 +218,7 @@ pres.addSection({ title: "Kết quả phân tích" });
   s.addTable(rows, { x: 0.5, y: 1.15, w: 5.6, colW: [1.7, 1.3, 1.3, 1.3], fontFace: "Arial", fontSize: 12, valign: "middle", margin: 0.06, rowH: 0.48, border: { type: "solid", pt: 0.5, color: "D9D9D9" }, objectName: "be" });
   T(s, "Ô xanh: kịch bản cơ sở. Ô hồng: không hòa vốn đến 1.000 khách hàng quy đổi. Tỷ giá 158 đồng/yên, lương năm 1, chỉ dịch vụ giám sát.", { x: 0.5, y: 3.7, w: 5.6, h: 0.6, fontSize: 10.5, color: HEX.grey, objectName: "be-note" });
   card(s, 6.3, 1.15, 3.2, 3.6, "seat", "Một vị trí trực 24/7",
-    bullets(["Công suất giả định: 150 khách hàng quy đổi", "Doanh thu: 237 triệu đồng/tháng", "Biến phí: 180 triệu đồng/tháng", "Số dư đảm phí: 57 triệu đồng/tháng", "Phải bù khoảng 216 triệu đồng chi phí cố định mỗi tháng → cần khoảng 420 khách hàng quy đổi"]), { size: 12 });
+    bullets(["Công suất: 150 khách hàng quy đổi (kịch bản cơ sở)", "Doanh thu: 237 triệu đồng/tháng", "Biến phí: 180 triệu đồng/tháng", "Số dư đảm phí: 57 triệu đồng/tháng", "Phải bù khoảng 216 triệu đồng chi phí cố định mỗi tháng → cần khoảng 420 khách hàng quy đổi"]), { size: 12 });
   source(s, "Nguồn: mô hình tài chính đi kèm, trang Hòa vốn. Tỷ giá giảm xuống 145 đồng/yên: số khách hàng quy đổi hòa vốn ở 10.000 yên tăng từ 420 lên 600.");
 }
 
@@ -227,7 +229,7 @@ pres.addSection({ title: "Kết luận" });
   head(s, "9. Rủi ro và giới hạn");
   const items = [
     ["Năng lực vị trí trực", "Chưa có số đo trực tiếp; là biến nhạy nhất của mô hình"],
-    ["Thông số giả định", "Tỷ lệ chia doanh thu, chi phí thiết lập, công cụ, lương điều phối viên song ngữ Việt – Nhật"],
+    ["Thông số chưa có nguồn", "Tỷ lệ chia doanh thu, chi phí thiết lập, công cụ, lương điều phối viên song ngữ Việt – Nhật"],
     ["Duy trì khách hàng", "Chưa có số liệu sau khi hết 2 năm trợ cấp"],
     ["Dữ liệu cá nhân", "Chuyển dữ liệu cá nhân sang Việt Nam phải đáp ứng APPI: có sự đồng ý, hoặc cơ chế bảo vệ tương đương và giám sát liên tục; khách hàng có thể e ngại"],
     ["Tỷ giá", "Thu bằng yên, chi bằng đồng; yên mất giá làm số khách hàng quy đổi hòa vốn tăng mạnh"],

@@ -6,7 +6,9 @@
 
 Deliverables (Vietnamese): [investment report (PDF)](report/B%C3%A1o%20c%C3%A1o%20%C4%91%E1%BA%A7u%20t%C6%B0%20m%E1%BB%9F%20r%E1%BB%99ng%20gi%C3%A1m%20s%C3%A1t%20an%20ninh%20m%E1%BA%A1ng%20sang%20Nh%E1%BA%ADt%20B%E1%BA%A3n.pdf) · [slides, 12 pages (PDF)](deck/Slide%20m%E1%BB%9F%20r%E1%BB%99ng%20gi%C3%A1m%20s%C3%A1t%20an%20ninh%20m%E1%BA%A1ng%20sang%20Nh%E1%BA%ADt%20B%E1%BA%A3n.pdf) · [Excel model with live formulas](model/M%C3%B4%20h%C3%ACnh%20t%C3%A0i%20ch%C3%ADnh%20m%E1%BB%9F%20r%E1%BB%99ng%20gi%C3%A1m%20s%C3%A1t%20an%20ninh%20m%E1%BA%A1ng%20sang%20Nh%E1%BA%ADt%20B%E1%BA%A3n.xlsx) · [price data of 96 registered Otasuketai services (CSV)](data/B%E1%BA%A3ng%20gi%C3%A1%20Otasuketai%202026.csv).
 
-> The investing group is simulated; company parameters are assumptions and are marked in the workbook so they can be replaced with internal data. Market figures are sourced. The appraisal is at pre-feasibility level and is not legal or financial advice.
+**How the service works.** Japanese SMEs buy a security package from a Japanese provider (the partner), which sells, signs and supports the customer. The devices and agents sit at the customer's site; alerts go to the monitoring centre in Vietnam, where the group, as subcontractor, triages, analyses and gives first response. The whole operations team is in Vietnam: in the base case each 24/7 position needs 5 first-level analysts, plus a second-level analyst, a Vietnamese–Japanese bilingual coordinator working Japanese office hours and half a manager, so 7.5 people from month 1 and 12.5 from month 20.
+
+> Market figures are sourced; company parameters without a public source are assumptions, marked in the workbook so they can be replaced with internal data. The appraisal is at pre-feasibility level and is not legal or financial advice.
 
 ---
 
@@ -83,4 +85,4 @@ python data/analyze.py
 
 ## Tóm tắt tiếng Việt
 
-Bài thẩm định đầu tư ở mức tiền khả thi: một tập đoàn công nghệ Việt Nam (mô phỏng) đã có dịch vụ giám sát an ninh mạng 24/7 cân nhắc mở rộng sang thị trường Nhật Bản với vai trò nhà thầu phụ cho các nhà cung cấp dịch vụ an ninh mạng Nhật phục vụ doanh nghiệp vừa và nhỏ. Kết luận: chưa nên đầu tư theo phương án 1 đối tác, giá thầu phụ 10.000 yên/khách hàng quy đổi. Ở kịch bản cơ sở, dự án cần tối đa 9,6 tỷ đồng, dòng tiền lũy kế vẫn âm 9,6 tỷ đồng sau 36 tháng và NPV âm 8,6 tỷ đồng (lãi suất chiết khấu 10%/năm). Báo cáo, bộ slide và mô hình Excel đều bằng tiếng Việt.
+Bài thẩm định đầu tư ở mức tiền khả thi: một tập đoàn công nghệ Việt Nam đã có dịch vụ giám sát an ninh mạng 24/7 cân nhắc mở rộng sang thị trường Nhật Bản với vai trò nhà thầu phụ cho các nhà cung cấp dịch vụ an ninh mạng Nhật phục vụ doanh nghiệp vừa và nhỏ. Kết luận: chưa nên đầu tư theo phương án 1 đối tác, giá thầu phụ 10.000 yên/khách hàng quy đổi. Ở kịch bản cơ sở, dự án cần tối đa 9,6 tỷ đồng, dòng tiền lũy kế vẫn âm 9,6 tỷ đồng sau 36 tháng và NPV âm 8,6 tỷ đồng (lãi suất chiết khấu 10%/năm). Báo cáo, bộ slide và mô hình Excel đều bằng tiếng Việt.

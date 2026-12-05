@@ -35,7 +35,12 @@ lines=[
 ("Câu hỏi đầu tư",H2),
 ("Có nên đầu tư một khoản vốn có giới hạn (tối đa 15 tỷ đồng trong 3 năm, đợt đầu tối đa 5 tỷ đồng cho 12 tháng thí điểm với 1 đối tác Nhật) để mở rộng năng lực giám sát sẵn có sang phục vụ thị trường Nhật, với vai trò nhà thầu phụ cho các nhà cung cấp dịch vụ an ninh mạng Nhật phục vụ doanh nghiệp vừa và nhỏ, hay chưa nên? Nếu triển khai, giá thầu phụ và số khách hàng tối thiểu cần đạt để hoàn vốn là bao nhiêu?",BLK),
 ("",BLK),
-("Doanh nghiệp đầu tư là một tập đoàn công nghệ Việt Nam mô phỏng, đã có dịch vụ giám sát an ninh mạng trong nước; số liệu thị trường được dẫn nguồn; thông số chưa có dữ liệu trực tiếp được ghi là giả định và kiểm tra bằng phân tích độ nhạy.",B),
+("Doanh nghiệp đầu tư là một tập đoàn công nghệ Việt Nam đã có dịch vụ giám sát an ninh mạng trong nước; số liệu thị trường được dẫn nguồn; thông số chưa có dữ liệu trực tiếp được ghi là giả định và kiểm tra bằng phân tích độ nhạy.",B),
+("",BLK),
+("Mô hình hợp tác",H2),
+("• Doanh nghiệp vừa và nhỏ ở Nhật (khách hàng cuối) mua gói dịch vụ của nhà cung cấp dịch vụ an ninh mạng Nhật có gói dịch vụ đăng ký trong chương trình Otasuketai của IPA (đối tác). Đối tác bán hàng, ký hợp đồng và làm việc trực tiếp với khách hàng.",BLK),
+("• Tập đoàn làm thầu phụ: thiết bị và phần mềm đặt tại doanh nghiệp khách hàng, cảnh báo gửi về trung tâm giám sát tại Việt Nam; nhóm vận hành nhận cảnh báo, phân tích, xử lý ban đầu và hỗ trợ kỹ thuật hồ sơ đánh giá SCS.",BLK),
+("• Toàn bộ nhóm vận hành đặt tại Việt Nam. Kịch bản cơ sở: mỗi vị trí trực 24/7 cần 5 chuyên viên cấp 1; cứ 3 vị trí có 1 chuyên viên cấp 2, cứ 4 vị trí có 1 điều phối viên song ngữ Việt – Nhật (làm giờ hành chính theo giờ Nhật), cộng 0,5 quản lý. Tổng 7,5 người từ tháng 1, 12,5 người từ tháng 20.",BLK),
 ("",BLK),
 ("Cách đọc",H2),
 ("• Chữ xanh dương: thông số nhập tay (đổi được). Chữ đen: công thức. Chữ xanh lá: lấy từ trang khác. Ô nền vàng: thông số then chốt hoặc chưa có nguồn đáng tin.",BLK),
@@ -106,7 +111,7 @@ inp("mgrf","Quản lý phân bổ cho dự án","người",0.5,0.5,0.5,"Giả đ
 section("Lương tại Việt Nam (gộp, mỗi tháng)")
 inp("l1","Chuyên viên giám sát cấp 1","VND",18e6,16e6,14e6,"Viettel Cyber Security, Tier 1: 14–21 triệu (1–3 năm, 3 ca 4 kíp); CareerLink: SOC analyst 10–20 triệu.",fmt=VND)
 inp("l2","Chuyên viên phân tích cấp 2 / trưởng ca","VND",40e6,35e6,30e6,"CareerLink: 3–5 năm kinh nghiệm 25–40 triệu.",fmt=VND)
-inp("jp","Điều phối viên song ngữ Việt – Nhật (năng lực CNTT, tiếng Nhật tương đương N2)","VND",40e6,35e6,30e6,"Giả định, chưa đo; sẽ thay bằng mức chênh lương tiếng Nhật đo từ dữ liệu tin tuyển dụng.",fmt=VND,key_param=True)
+inp("jp","Điều phối viên song ngữ Việt – Nhật (năng lực CNTT, tiếng Nhật tương đương N2)","VND",40e6,35e6,30e6,"Đặt tại Việt Nam, làm giờ hành chính theo giờ Nhật; đầu mối với đối tác: nhận yêu cầu, viết báo cáo sự cố bằng tiếng Nhật, tham gia họp. Lương: giả định, chưa đo; sẽ thay bằng mức chênh lương tiếng Nhật đo từ dữ liệu tin tuyển dụng.",fmt=VND,key_param=True)
 inp("mgr","Quản lý","VND",65e6,60e6,55e6,"ITviec 2024–2025: trung vị Security Engineer/Consultant 60,6 triệu (8 năm).",fmt=VND)
 inp("night","Phụ cấp làm đêm bình quân","% lương L1",0.10,0.10,0.10,"Bộ luật Lao động 2019 Điều 98: làm đêm thêm ít nhất 30%; giờ đêm 22h–6h (Điều 106) ≈ 1/3 số giờ của vị trí 24/7.",fmt=PCT)
 inp("months","Số tháng lương mỗi năm","tháng",14,14,14,"Giả định: 12 tháng lương cộng lương tháng 13 và 1 tháng thưởng.",fmt='0')
