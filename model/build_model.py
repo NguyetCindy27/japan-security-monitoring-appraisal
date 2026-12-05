@@ -48,9 +48,9 @@ lines=[
 ("• Giả định thuế: dịch vụ xuất khẩu chịu thuế GTGT 0% tại Việt Nam nếu đáp ứng điều kiện. Chưa đưa vào mô hình: thuế khấu trừ tại nguồn tại Nhật và chi phí phòng ngừa rủi ro tỷ giá.",BLK),
 ("",BLK),
 ("Các trang",H2),
-("Tóm tắt: kết quả chính, kiểm tra ngưỡng vốn, biểu đồ dòng tiền lũy kế.",BLK),
+("Tóm tắt: kết quả chính (nhu cầu vốn, NPV, IRR, thời gian hoàn vốn có chiết khấu), kiểm tra ngưỡng vốn, biểu đồ dòng tiền lũy kế.",BLK),
 ("Thông số: toàn bộ thông số, 3 kịch bản, nguồn từng dòng.",BLK),
-("Dòng tiền: dòng tiền 36 tháng.",BLK),
+("Dòng tiền: dòng tiền 36 tháng, kèm dòng tiền chiết khấu theo lãi suất 10%/năm.",BLK),
 ("Hòa vốn: số khách hàng quy đổi cần để hòa vốn hằng tháng theo giá thầu phụ, năng lực mỗi vị trí trực và tỷ giá.",BLK),
 ("So sánh chi phí nhân sự: chi phí một nhân sự trực đặt tại Nhật so với tại Việt Nam; năng lực mỗi vị trí suy ra từ giá Nhật.",BLK),
 ("Bảng giá Otasuketai: 96 dịch vụ Otasuketai (IPA, 11–12/2026) và thống kê giá.",BLK),
@@ -125,6 +125,8 @@ section("So sánh với Nhật")
 inp("jp_sal","Lương năm nhóm nghề vận hành và quản lý CNTT tại Nhật","yên/năm",6098000,6098000,6098000,"Bộ Y tế, Lao động và Phúc lợi Nhật, job tag (shigoto.mhlw.go.jp, nghề 319): 6.098.000 yên/năm (khảo sát lương 2025, gồm làm thêm và thưởng).")
 inp("jp_bur","Phí bảo hiểm phía doanh nghiệp tại Nhật","%",0.16,0.16,0.16,"Năm 2026 tại Tokyo: y tế 4,925% (tỷ lệ 9,85% chia đôi), hưu trí 9,15%, đóng góp hỗ trợ nuôi con; cộng bảo hiểm việc làm và tai nạn lao động (chưa đối chiếu văn bản 2026). Nguồn: kyoukaikenpo.or.jp, Money Forward (2026).",fmt=PCT,key_param=True)
 inp("soc_ops","Phần vận hành giám sát trong giá bán (bậc giá 50 máy, tương ứng 1 khách hàng quy đổi)","yên/tháng",20000,20000,20000,"SOC99(50), IPA 6/11/2026.")
+section("Chỉ tiêu hiệu quả")
+inp("disc","Lãi suất chiết khấu","%/năm",0.10,0.10,0.10,"Giả định: chi phí vốn 10%/năm, cùng mức với dự án đào tạo nhân lực; thay bằng chi phí vốn của tập đoàn khi có. Giữ nguyên ở cả 3 kịch bản để kết quả chỉ khác nhau do vận hành.",fmt=PCT)
 ts.freeze_panes="A6"
 
 # ---------------- Dòng tiền
@@ -132,11 +134,11 @@ dt=sheet("Dòng tiền")
 dt.column_dimensions["A"].width=44
 M=36
 rows=["Tháng","Khách hàng quy đổi mới","Khách hàng quy đổi rời đi","Khách hàng quy đổi đang phục vụ (cuối tháng)","Doanh thu giám sát (yên)","Hồ sơ đánh giá SCS","Doanh thu hỗ trợ hồ sơ SCS (yên)","Tổng doanh thu (VND)",
-"Vị trí trực 24/7","Chuyên viên giám sát cấp 1 (người)","Chuyên viên phân tích cấp 2","Điều phối viên song ngữ Việt – Nhật","Hệ số tăng lương","Chi phí lương đầy đủ (VND)","Chi phí quản lý và vận hành chung (VND)","Chi phí công cụ, nền tảng và quản lý đối tác (VND)","Chi phí trực tiếp dịch vụ hỗ trợ hồ sơ SCS (VND)","Chi phí thiết lập (VND)","Tổng chi phí (VND)","Dòng tiền ròng (VND)","Dòng tiền lũy kế (VND)","Tháng có lãi (đánh dấu)"]
+"Vị trí trực 24/7","Chuyên viên giám sát cấp 1 (người)","Chuyên viên phân tích cấp 2","Điều phối viên song ngữ Việt – Nhật","Hệ số tăng lương","Chi phí lương đầy đủ (VND)","Chi phí quản lý và vận hành chung (VND)","Chi phí công cụ, nền tảng và quản lý đối tác (VND)","Chi phí trực tiếp dịch vụ hỗ trợ hồ sơ SCS (VND)","Chi phí thiết lập (VND)","Tổng chi phí (VND)","Dòng tiền ròng (VND)","Dòng tiền lũy kế (VND)","Tháng có lãi (đánh dấu)","Hệ số chiết khấu","Dòng tiền ròng chiết khấu (VND)","Dòng tiền chiết khấu lũy kế (VND)","Tháng hoàn vốn có chiết khấu (đánh dấu)"]
 R={name:i+2 for i,name in enumerate(rows)}
 put(dt,"A1","Dòng tiền 36 tháng (hiển thị triệu đồng, giá trị ô tính bằng đồng; dòng ghi yên là yên)",H1)
 for name,rr in R.items():
-    c=dt.cell(row=rr,column=1,value=name.replace("(VND)","(triệu đồng)").replace("Tháng có lãi (đánh dấu)","Tháng có dòng tiền ròng dương (– là tháng âm; giá trị ô 999)").replace("Chi phí lương đầy đủ","Tổng chi phí sử dụng lao động")); c.font=B if name in("Tổng doanh thu (VND)","Tổng chi phí (VND)","Dòng tiền ròng (VND)","Dòng tiền lũy kế (VND)") else BLK
+    c=dt.cell(row=rr,column=1,value=name.replace("(VND)","(triệu đồng)").replace("Tháng có lãi (đánh dấu)","Tháng có dòng tiền ròng dương (– là tháng âm; giá trị ô 999)").replace("Tháng hoàn vốn có chiết khấu (đánh dấu)","Tháng đã hoàn vốn có chiết khấu (– là chưa; giá trị ô 999)").replace("Chi phí lương đầy đủ","Tổng chi phí sử dụng lao động")); c.font=B if name in("Tổng doanh thu (VND)","Tổng chi phí (VND)","Dòng tiền ròng (VND)","Dòng tiền lũy kế (VND)") else BLK
 lf=f"({P['months']}/12*(1+{P['ins']}+{P['union']}))"
 for m in range(1,M+1):
     col=L(m+1); prev=L(m)
@@ -165,6 +167,10 @@ for m in range(1,M+1):
     f("Dòng tiền ròng (VND)",f"={col}{R['Tổng doanh thu (VND)']}-{col}{R['Tổng chi phí (VND)']}")
     f("Dòng tiền lũy kế (VND)",(f"={col}{R['Dòng tiền ròng (VND)']}" if m==1 else f"={prev}{R['Dòng tiền lũy kế (VND)']}+{col}{R['Dòng tiền ròng (VND)']}"))
     f("Tháng có lãi (đánh dấu)",f"=IF({col}{R['Dòng tiền ròng (VND)']}>=0,{col}{R['Tháng']},999)",'[=999]"–";0')
+    f("Hệ số chiết khấu",f"=1/(1+{P['disc']})^({col}{R['Tháng']}/12)",'0.0000')
+    f("Dòng tiền ròng chiết khấu (VND)",f"={col}{R['Dòng tiền ròng (VND)']}*{col}{R['Hệ số chiết khấu']}")
+    f("Dòng tiền chiết khấu lũy kế (VND)",(f"={col}{R['Dòng tiền ròng chiết khấu (VND)']}" if m==1 else f"={prev}{R['Dòng tiền chiết khấu lũy kế (VND)']}+{col}{R['Dòng tiền ròng chiết khấu (VND)']}"))
+    f("Tháng hoàn vốn có chiết khấu (đánh dấu)",f"=IF({col}{R['Dòng tiền chiết khấu lũy kế (VND)']}>=0,{col}{R['Tháng']},999)",'[=999]"–";0')
 dt.freeze_panes="B3"
 last=L(M+1)
 def rng(name,a=2,b=M+1): return f"'Dòng tiền'!{L(a)}{R[name]}:{L(b)}{R[name]}"
@@ -181,6 +187,9 @@ items=[
 ("Tháng đầu tiên có dòng tiền ròng dương",f"=IF(MIN({rng('Tháng có lãi (đánh dấu)')})=999,\"Chưa có trong 36 tháng\",MIN({rng('Tháng có lãi (đánh dấu)')}))",'0',"Doanh thu tháng ≥ chi phí tháng."),
 ("Dòng tiền lũy kế cuối tháng 12 (tỷ đồng)",f"='Dòng tiền'!{L(13)}{R['Dòng tiền lũy kế (VND)']}/1e9",TY,""),
 ("Dòng tiền lũy kế cuối tháng 36 (tỷ đồng)",f"='Dòng tiền'!{last}{R['Dòng tiền lũy kế (VND)']}/1e9",TY,"Dương nghĩa là đã thu hồi vốn trong 36 tháng."),
+("NPV 36 tháng (tỷ đồng)",f"=SUM({rng('Dòng tiền ròng chiết khấu (VND)')})/1e9",TY,"Giá trị hiện tại thuần của dòng tiền 36 tháng, chiết khấu theo lãi suất ở trang Thông số; chưa tính giá trị sau tháng 36."),
+("IRR (%/năm)",f"=IFERROR((1+IRR({rng('Dòng tiền ròng (VND)')},0.01))^12-1,\"Không xác định\")",'0.0%',"Quy đổi từ IRR theo tháng. Không xác định khi dòng tiền ròng chưa chuyển sang dương đủ để bù phần đã chi."),
+("Thời gian hoàn vốn có chiết khấu",f"=IF(MIN({rng('Tháng hoàn vốn có chiết khấu (đánh dấu)')})=999,\"Chưa hoàn vốn\",\"Tháng \"&MIN({rng('Tháng hoàn vốn có chiết khấu (đánh dấu)')}))",'0',"Tháng đầu tiên dòng tiền chiết khấu lũy kế không còn âm; 'Chưa hoàn vốn' nghĩa là chưa đạt trong 36 tháng."),
 ("Số khách hàng quy đổi đang phục vụ cuối tháng 36",f"='Dòng tiền'!{last}{R['Khách hàng quy đổi đang phục vụ (cuối tháng)']}",'0',""),
 ("Số khách hàng quy đổi cần để hòa vốn hằng tháng, chỉ dịch vụ giám sát (năm 1)","='Hòa vốn'!C5",'0',"Xem trang 'Hòa vốn'."),
 ("Kiểm tra trần vốn đợt đầu (5 tỷ trong 12 tháng)",None,None,""),
@@ -192,21 +201,23 @@ for lab,fml,fmt,note in items:
     if fml: put(tt,f"B{rr}",fml,BLK,fmt)
     put(tt,f"C{rr}",note,BLK,al=WRAP)
     rr+=1
-put(tt,"B11",f"=IF(B5*1e9<={P['gate1']},\"Trong trần\",\"Vượt trần: cần phê duyệt lại\")")
-put(tt,"B12",f"=IF(B4*1e9<={P['gate2']},\"Trong trần\",\"Vượt trần: dừng\")")
-put(tt,"A14","Dòng tiền lũy kế (tỷ đồng) theo tháng",H2)
+RT={lab:4+i for i,(lab,_,_,_) in enumerate(items)}
+put(tt,f"B{RT['Kiểm tra trần vốn đợt đầu (5 tỷ trong 12 tháng)']}",f"=IF(B{RT['Nhu cầu vốn tối đa trong 12 tháng đầu (tỷ đồng)']}*1e9<={P['gate1']},\"Trong trần\",\"Vượt trần: cần phê duyệt lại\")")
+put(tt,f"B{RT['Kiểm tra trần vốn toàn dự án (15 tỷ)']}",f"=IF(B{RT['Nhu cầu vốn tối đa trong 36 tháng (tỷ đồng)']}*1e9<={P['gate2']},\"Trong trần\",\"Vượt trần: dừng\")")
+CH=rr+1   # chart block starts two rows below the last item
+put(tt,f"A{CH}","Dòng tiền lũy kế (tỷ đồng) theo tháng",H2)
 for m in range(1,M+1):
-    tt.cell(row=15,column=m+1,value=f"='Dòng tiền'!{L(m+1)}{R['Tháng']}").font=GRN
-    c=tt.cell(row=16,column=m+1,value=f"='Dòng tiền'!{L(m+1)}{R['Dòng tiền lũy kế (VND)']}/1e9"); c.font=GRN; c.number_format=TY
-put(tt,"A15","Tháng"); put(tt,"A16","Lũy kế (tỷ đồng)")
+    tt.cell(row=CH+1,column=m+1,value=f"='Dòng tiền'!{L(m+1)}{R['Tháng']}").font=GRN
+    c=tt.cell(row=CH+2,column=m+1,value=f"='Dòng tiền'!{L(m+1)}{R['Dòng tiền lũy kế (VND)']}/1e9"); c.font=GRN; c.number_format=TY
+put(tt,f"A{CH+1}","Tháng"); put(tt,f"A{CH+2}","Lũy kế (tỷ đồng)")
 ch=LineChart(); ch.title="Dòng tiền lũy kế (tỷ đồng)"; ch.y_axis.title="tỷ đồng"; ch.x_axis.title="Tháng"
 ch.y_axis.title.overlay=False; ch.x_axis.title.overlay=False
-ch.add_data(Reference(tt,min_col=1,max_col=M+1,min_row=16,max_row=16),from_rows=True,titles_from_data=True)
-ch.set_categories(Reference(tt,min_col=2,max_col=M+1,min_row=15,max_row=15))
+ch.add_data(Reference(tt,min_col=1,max_col=M+1,min_row=CH+2,max_row=CH+2),from_rows=True,titles_from_data=True)
+ch.set_categories(Reference(tt,min_col=2,max_col=M+1,min_row=CH+1,max_row=CH+1))
 ch.height=10.5; ch.width=24; ch.legend=None; ch.roundedCorners=False
 ch.x_axis.delete=False; ch.y_axis.delete=False; ch.x_axis.crosses="min"; ch.x_axis.tickLblPos="low"; ch.y_axis.tickLblPos="low"; ch.y_axis.number_format='0.0'; ch.y_axis.majorGridlines=None
 if ch.title: pass
-tt.add_chart(ch,"A18")
+tt.add_chart(ch,f"A{CH+4}")
 
 # ---------------- Hòa vốn
 hv=sheet("Hòa vốn")

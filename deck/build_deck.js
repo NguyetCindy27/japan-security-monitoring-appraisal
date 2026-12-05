@@ -191,13 +191,13 @@ pres.addSection({ title: "Kết quả phân tích" });
     valAxisLabelFormatCode: "0", showValAxisTitle: true, valAxisTitle: "tỷ đồng", valAxisTitleFontSize: 10, valAxisTitleColor: "595959", catAxisLabelFrequency: 5, catAxisLabelPos: "low",
     showTitle: true, title: "Dòng tiền lũy kế (tỷ đồng)", titleFontSize: 12, titleColor: "1F3864" }));
   const rows = [
-    [th("Kịch bản"), th("Vốn tối đa 12 tháng"), th("Lũy kế tháng 36")],
-    ["Bất lợi", "6,4 tỷ", { text: "−17,5 tỷ", options: { color: HEX.red, bold: true } }],
-    [{ text: "Cơ sở", options: { bold: true } }, { text: "4,6 tỷ", options: { bold: true } }, { text: "−9,6 tỷ", options: { color: HEX.red, bold: true } }],
-    ["Thuận lợi", "1,9 tỷ", { text: "+5,4 tỷ", options: { color: HEX.green, bold: true } }],
+    [th("Kịch bản"), th("Vốn tối đa 12 tháng"), th("Lũy kế tháng 36"), th("NPV")],
+    ["Bất lợi", "6,4 tỷ", { text: "−17,5 tỷ", options: { color: HEX.red, bold: true } }, { text: "−15,3 tỷ", options: { color: HEX.red } }],
+    [{ text: "Cơ sở", options: { bold: true } }, { text: "4,6 tỷ", options: { bold: true } }, { text: "−9,6 tỷ", options: { color: HEX.red, bold: true } }, { text: "−8,6 tỷ", options: { color: HEX.red, bold: true } }],
+    ["Thuận lợi", "1,9 tỷ", { text: "+5,4 tỷ", options: { color: HEX.green, bold: true } }, { text: "+4,0 tỷ", options: { color: HEX.green } }],
   ];
-  s.addTable(rows, { x: 6.6, y: 1.15, w: 2.9, colW: [0.9, 1.0, 1.0], fontFace: "Arial", fontSize: 11, valign: "middle", margin: 0.05, border: { type: "solid", pt: 0.5, color: "D9D9D9" }, objectName: "scen" });
-  T(s, "Trần vốn: 5 tỷ trong 12 tháng đầu, 15 tỷ toàn dự án. Kịch bản cơ sở trong trần nhưng chưa hoàn vốn; chỉ kịch bản thuận lợi hòa vốn hằng tháng từ tháng 9.", { x: 6.6, y: 3.0, w: 2.9, h: 1.8, fontSize: 11.5, valign: "top", objectName: "scen-note" });
+  s.addTable(rows, { x: 6.6, y: 1.15, w: 2.9, colW: [0.74, 0.72, 0.72, 0.72], fontFace: "Arial", fontSize: 10, valign: "middle", margin: 0.05, border: { type: "solid", pt: 0.5, color: "D9D9D9" }, objectName: "scen" });
+  T(s, "Trần vốn: 5 tỷ trong 12 tháng đầu, 15 tỷ toàn dự án. Kịch bản cơ sở trong trần nhưng chưa hoàn vốn; chỉ kịch bản thuận lợi hòa vốn hằng tháng từ tháng 9 (IRR 98%/năm, hoàn vốn có chiết khấu ở tháng 23). NPV 36 tháng, chiết khấu 10%/năm.", { x: 6.6, y: 2.6, w: 2.9, h: 2.2, fontSize: 11.5, valign: "top", objectName: "scen-note" });
   source(s, "Nguồn: mô hình tài chính đi kèm, trang Dòng tiền. Kịch bản đổi đồng thời giá, tỷ giá, số khách, năng lực vị trí trực, lương và chi phí.");
 }
 
@@ -244,7 +244,7 @@ pres.addSection({ title: "Kết luận" });
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Kết luận" });
   head(s, "10. Kết luận và kiến nghị");
   card(s, 0.5, 1.15, 4.3, 3.7, "concl", "Kết luận",
-    bullets(["Chưa nên đầu tư theo phương án 1 đối tác, giá thầu phụ 10.000 yên/khách hàng quy đổi", "Kịch bản cơ sở cần tối đa 9,6 tỷ đồng; dòng tiền lũy kế âm 9,6 tỷ đồng sau 36 tháng", "Hòa vốn hằng tháng khi đạt khoảng 420 khách hàng quy đổi, trong khi với 1 đối tác dự án chỉ đạt khoảng 260 khách hàng quy đổi sau 3 năm", "2 biến quyết định: giá thầu phụ và số khách hàng quy đổi một vị trí trực 24/7 phục vụ được"]), { size: 12, fill: "D9E1F2" });
+    bullets(["Chưa nên đầu tư theo phương án 1 đối tác, giá thầu phụ 10.000 yên/khách hàng quy đổi", "Kịch bản cơ sở cần tối đa 9,6 tỷ đồng; sau 36 tháng dòng tiền lũy kế âm 9,6 tỷ đồng, NPV âm 8,6 tỷ đồng", "Hòa vốn hằng tháng khi đạt khoảng 420 khách hàng quy đổi, trong khi với 1 đối tác dự án chỉ đạt khoảng 260 khách hàng quy đổi sau 3 năm", "2 biến quyết định: giá thầu phụ và số khách hàng quy đổi một vị trí trực 24/7 phục vụ được"]), { size: 12, fill: "D9E1F2" });
   T(s, "Điều kiện và mốc dừng (đề xuất)", { x: 5.0, y: 1.15, w: 4.5, h: 0.4, fontSize: 14, bold: true, color: C.text2, objectName: "ms-head" });
   const ms = [
     ["Trước khi ký", "Giá ≥ 12.000 yên/khách hàng quy đổi; chạy thử 1 tháng xác nhận mỗi vị trí phục vụ ≥ 200 khách hàng quy đổi"],

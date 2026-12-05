@@ -2,7 +2,7 @@
 
 **Question.** Should a Vietnamese technology group that already runs a 24/7 security monitoring service invest a capped amount (up to 15 bn VND over 3 years, with a first tranche of at most 5 bn VND for a 12-month pilot with one Japanese partner) to serve Japan as a subcontractor for Japanese security providers that sell to small and medium-sized enterprises (SMEs)? If it goes ahead, what subcontract price and how many customers would it need to pay back?
 
-**Answer in one line.** Not on the base case. With one partner paying 10,000 yen per customer unit per month, the project needs up to **9.6 bn VND** and cumulative cash flow is still **−9.6 bn VND** after 36 months. Monitoring breaks even month by month at about **420 customer units**, but one partner brings about **260**. The subcontract price and the number of customers one 24/7 position can serve decide the result: at 12,000 yen and 200 customer units per position, break-even falls to about **200**.
+**Answer in one line.** Not on the base case. With one partner paying 10,000 yen per customer unit per month, the project needs up to **9.6 bn VND**, cumulative cash flow is still **−9.6 bn VND** after 36 months and NPV is **−8.6 bn VND** at a 10% discount rate. Monitoring breaks even month by month at about **420 customer units**, but one partner brings about **260**. The subcontract price and the number of customers one 24/7 position can serve decide the result: at 12,000 yen and 200 customer units per position, break-even falls to about **200**.
 
 Deliverables (Vietnamese): [investment report (PDF)](report/B%C3%A1o%20c%C3%A1o%20%C4%91%E1%BA%A7u%20t%C6%B0%20m%E1%BB%9F%20r%E1%BB%99ng%20gi%C3%A1m%20s%C3%A1t%20an%20ninh%20m%E1%BA%A1ng%20sang%20Nh%E1%BA%ADt%20B%E1%BA%A3n.pdf) · [slides, 12 pages (PDF)](deck/Slide%20m%E1%BB%9F%20r%E1%BB%99ng%20gi%C3%A1m%20s%C3%A1t%20an%20ninh%20m%E1%BA%A1ng%20sang%20Nh%E1%BA%ADt%20B%E1%BA%A3n.pdf) · [Excel model with live formulas](model/M%C3%B4%20h%C3%ACnh%20t%C3%A0i%20ch%C3%ADnh%20m%E1%BB%9F%20r%E1%BB%99ng%20gi%C3%A1m%20s%C3%A1t%20an%20ninh%20m%E1%BA%A1ng%20sang%20Nh%E1%BA%ADt%20B%E1%BA%A3n.xlsx) · [price data of 96 registered Otasuketai services (CSV)](data/B%E1%BA%A3ng%20gi%C3%A1%20Otasuketai%202026.csv).
 
@@ -19,11 +19,13 @@ Deliverables (Vietnamese): [investment report (PDF)](report/B%C3%A1o%20c%C3%A1o%
 
 ## Key findings
 
-| Scenario | Peak funding, first 12 months | Peak funding, 36 months | First month with positive net cash flow | Customer units at month 36 |
-|---|---|---|---|---|
-| Downside | 6.4 bn VND | 17.5 bn VND | none | 131 |
-| **Base** | **4.6 bn VND** | **9.6 bn VND** | **none** | **262** |
-| Upside | 1.9 bn VND | 1.9 bn VND | month 9 | 434 |
+| Scenario | Peak funding, first 12 months | Peak funding, 36 months | First month with positive net cash flow | Customer units at month 36 | NPV, 36 months (10%) | IRR | Discounted payback |
+|---|---|---|---|---|---|---|---|
+| Downside | 6.4 bn VND | 17.5 bn VND | none | 131 | −15.3 bn VND | none | not within 36 months |
+| **Base** | **4.6 bn VND** | **9.6 bn VND** | **none** | **262** | **−8.6 bn VND** | **none** | **not within 36 months** |
+| Upside | 1.9 bn VND | 1.9 bn VND | month 9 | 434 | 4.0 bn VND | 98% a year | month 23 |
+
+IRR does not exist in the downside and base cases because net cash flow is negative every month. NPV covers the 36 months only, with no value after that; the 10% discount rate is an assumption to be replaced by the group's cost of capital.
 
 Customer units needed to break even each month (monitoring only, year-1 pay, 158 VND/yen):
 
@@ -46,7 +48,7 @@ Customer units needed to break even each month (monitoring only, year-1 pay, 158
 2. **Prices**: the price lists of all 96 registered Otasuketai services, collected from IPA's comparison page and PDF lists into a CSV, with the subcontract price derived from SOC99's monitoring fee.
 3. **Staffing cost**: Vietnamese pay from job postings and salary reports, plus Japan's occupational pay data for IT operations; employer costs include 14 months' pay, 21.5% compulsory insurance, 2% union fee and a night-shift allowance.
 4. **Capacity per 24/7 position**: inferred from Japanese prices (a Japanese provider staffing in Japan needs about 147 customer units per position just to cover pay), tested at 100, 150 and 200.
-5. **Cash flow**: 36 months, monthly, in dong, before corporate income tax; revenue in yen converted at the scenario exchange rate.
+5. **Cash flow**: 36 months, monthly, in dong, before corporate income tax; revenue in yen converted at the scenario exchange rate; discounted at 10% a year for NPV, IRR and discounted payback.
 6. **Scenarios and sensitivity**: downside, base and upside cases change price, exchange rate, customer growth, capacity, pay and costs together; break-even grids by price, capacity and exchange rate.
 
 ## Limits
@@ -81,4 +83,4 @@ python data/analyze.py
 
 ## Tóm tắt tiếng Việt
 
-Bài thẩm định đầu tư ở mức tiền khả thi: một tập đoàn công nghệ Việt Nam (mô phỏng) đã có dịch vụ giám sát an ninh mạng 24/7 cân nhắc mở rộng sang thị trường Nhật Bản với vai trò nhà thầu phụ cho các nhà cung cấp dịch vụ an ninh mạng Nhật phục vụ doanh nghiệp vừa và nhỏ. Kết luận: chưa nên đầu tư theo phương án 1 đối tác, giá thầu phụ 10.000 yên/khách hàng quy đổi. Ở kịch bản cơ sở, dự án cần tối đa 9,6 tỷ đồng và dòng tiền lũy kế vẫn âm 9,6 tỷ đồng sau 36 tháng. Báo cáo, bộ slide và mô hình Excel đều bằng tiếng Việt.
+Bài thẩm định đầu tư ở mức tiền khả thi: một tập đoàn công nghệ Việt Nam (mô phỏng) đã có dịch vụ giám sát an ninh mạng 24/7 cân nhắc mở rộng sang thị trường Nhật Bản với vai trò nhà thầu phụ cho các nhà cung cấp dịch vụ an ninh mạng Nhật phục vụ doanh nghiệp vừa và nhỏ. Kết luận: chưa nên đầu tư theo phương án 1 đối tác, giá thầu phụ 10.000 yên/khách hàng quy đổi. Ở kịch bản cơ sở, dự án cần tối đa 9,6 tỷ đồng, dòng tiền lũy kế vẫn âm 9,6 tỷ đồng sau 36 tháng và NPV âm 8,6 tỷ đồng (lãi suất chiết khấu 10%/năm). Báo cáo, bộ slide và mô hình Excel đều bằng tiếng Việt.

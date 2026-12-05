@@ -74,7 +74,7 @@ body.push(N("**Nhu cầu:** khảo sát 4.191 doanh nghiệp vừa và nhỏ c�
 body.push(N("**Giá bán:** 96 dịch vụ Otasuketai trên trang so sánh và danh sách của IPA [7][8]; suy ra giá thầu phụ từ phần phí vận hành giám sát."));
 body.push(N("**Chi phí nhân sự:** lương từ tin tuyển dụng và báo cáo lương tại Việt Nam, lương nhóm nghề tại Nhật [17][18][19][20]; cộng bảo hiểm bắt buộc, kinh phí công đoàn, phụ cấp làm đêm [16]."));
 body.push(N("**Năng lực một vị trí trực 24/7:** chưa có số đo trực tiếp, nên suy ra từ giá và lương tại Nhật."));
-body.push(N("**Dòng tiền:** tính theo tháng trong 36 tháng, doanh thu bằng yên quy đổi theo tỷ giá Vietcombank [15], chi phí bằng đồng."));
+body.push(N("**Dòng tiền:** tính theo tháng trong 36 tháng, doanh thu bằng yên quy đổi theo tỷ giá Vietcombank [15], chi phí bằng đồng; chiết khấu theo lãi suất 10%/năm để tính NPV, IRR và thời gian hoàn vốn có chiết khấu."));
 body.push(N("**Kịch bản và độ nhạy:** 3 kịch bản bất lợi, cơ sở, thuận lợi đổi đồng thời giá, tỷ giá, số khách, năng lực vị trí trực, lương và chi phí; thêm bảng số khách hàng quy đổi hòa vốn theo giá thầu phụ, năng lực và tỷ giá."));
 
 body.push(H1("4. Nhu cầu theo nhóm doanh nghiệp"));
@@ -120,7 +120,7 @@ body.push(B("Tại Nhật, nhóm nghề vận hành và quản lý CNTT có lư�
 body.push(B("Năng lực một vị trí trực suy ra từ giá Nhật: nếu dùng người trực tại Nhật, nhà cung cấp cần khoảng 147 khách hàng quy đổi mỗi vị trí chỉ để phần phí vận hành 20.000 yên bù lương. Mô hình lấy 100–200 khách hàng quy đổi, cơ sở 150."));
 
 body.push(H1("7. Kết quả mô hình tài chính"));
-body.push(P("Với 1 đối tác, dự án chỉ hoàn vốn trong 3 năm ở kịch bản thuận lợi; kịch bản cơ sở có dòng tiền lũy kế âm 9,6 tỷ đồng sau 36 tháng."));
+body.push(P("Với 1 đối tác, dự án chỉ hoàn vốn trong 3 năm ở kịch bản thuận lợi; kịch bản cơ sở có dòng tiền lũy kế âm 9,6 tỷ đồng sau 36 tháng và NPV âm 8,6 tỷ đồng."));
 body.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [new ImageRun({ type: "png", data: fs.readFileSync(__dirname + "/../charts/cash_flow_vi.png"), transformation: { width: 600, height: 315 }, altText: { title: "Dòng tiền lũy kế", description: "Dòng tiền lũy kế 36 tháng theo 3 kịch bản", name: "chart" } })] }));
 body.push(NOTE("Nguồn: mô hình tài chính đi kèm, trang Dòng tiền."));
 body.push(table(
@@ -128,6 +128,13 @@ body.push(table(
   [["Bất lợi", "6,4", "17,5", "Không có", "131"], ["Cơ sở", "4,6", "9,6", "Không có", "262"], ["Thuận lợi", "1,9", "1,9", "Tháng 9", "434"]],
   [1500, 2000, 2000, 1726, 1800], [1, 2, 4]));
 body.push(gap());
+body.push(P("**Chỉ tiêu hiệu quả (36 tháng, lãi suất chiết khấu 10%/năm):**", { keepNext: true }));
+body.push(table(
+  ["Kịch bản", "NPV (tỷ đồng)", "IRR (%/năm)", "Thời gian hoàn vốn có chiết khấu"],
+  [["Bất lợi", "−15,3", "Không xác định", "Chưa hoàn vốn"], ["Cơ sở", "−8,6", "Không xác định", "Chưa hoàn vốn"], ["Thuận lợi", "4,0", "98%", "Tháng 23"]],
+  [1800, 2000, 2200, 3026], [1, 2]));
+body.push(gap());
+body.push(P("Ở kịch bản bất lợi và cơ sở, dòng tiền ròng tháng nào cũng âm nên không có IRR. Ở kịch bản thuận lợi, IRR rất cao vì vốn bỏ ra nhỏ (tối đa 1,9 tỷ đồng) và dòng tiền ròng dương từ tháng 9. NPV chỉ tính trong 36 tháng, chưa cộng giá trị của các năm sau; lãi suất chiết khấu 10%/năm là giả định, cần thay bằng chi phí vốn của tập đoàn."));
 body.push(P("**Số khách hàng quy đổi cần để hòa vốn hằng tháng (dịch vụ giám sát, lương năm 1, tỷ giá 158 đồng/yên):**"));
 body.push(table(
   ["Giá thầu phụ (yên/khách hàng quy đổi/tháng)", "100 khách hàng quy đổi mỗi vị trí", "150 khách hàng quy đổi mỗi vị trí", "200 khách hàng quy đổi mỗi vị trí"],
@@ -144,11 +151,13 @@ body.push(B("**Dữ liệu cá nhân:** nếu nhóm vận hành tại Việt Nam
 body.push(B("**Tỷ giá:** doanh thu bằng yên, chi phí bằng đồng; tỷ giá giảm xuống 145 đồng/yên làm số khách hàng quy đổi hòa vốn tăng từ 420 lên 600 ở giá 10.000 yên."));
 body.push(B("**Chưa đưa vào mô hình:** thuế khấu trừ tại nguồn tại Nhật và chi phí phòng ngừa rủi ro tỷ giá.")); body.push(B("**Giả định thuế:** dịch vụ xuất khẩu chịu thuế GTGT 0% tại Việt Nam nếu đáp ứng điều kiện. Tỷ lệ bảo hiểm việc làm và tai nạn lao động tại Nhật năm 2026 chưa đối chiếu với văn bản gốc, nên mức 16% là ước lượng."));
 
+body.push(B("**Phạm vi thẩm định:** báo cáo xét thị trường, vận hành, nhân sự và tài chính từ góc nhìn doanh nghiệp đầu tư. Về pháp lý, báo cáo chỉ xét các quy định ảnh hưởng trực tiếp đến chi phí và rủi ro (Bộ luật Lao động 2019, Luật Bảo hiểm xã hội 2024, APPI); hợp đồng thầu phụ với đối tác Nhật cần bộ phận pháp chế rà soát trước khi ký. Hiệu quả kinh tế – xã hội không đánh giá riêng vì đây là dự án đầu tư của doanh nghiệp, quy mô vốn nhỏ; tác động có thể kể đến là tạo việc làm cho kỹ sư an ninh mạng và nhân sự biết tiếng Nhật tại Việt Nam, đồng thời mang về doanh thu bằng ngoại tệ."));
+
 body.push(H1("9. Kết luận và kiến nghị"));
-body.push(P("**Chưa nên đầu tư theo phương án 1 đối tác Nhật với giá thầu phụ 10.000 yên cho mỗi khách hàng quy đổi (50 người dùng).** Ở kịch bản cơ sở, dự án cần tối đa 9,6 tỷ đồng và sau 36 tháng dòng tiền lũy kế vẫn âm 9,6 tỷ đồng."));
+body.push(P("**Chưa nên đầu tư theo phương án 1 đối tác Nhật với giá thầu phụ 10.000 yên cho mỗi khách hàng quy đổi (50 người dùng).** Ở kịch bản cơ sở, dự án cần tối đa 9,6 tỷ đồng, sau 36 tháng dòng tiền lũy kế vẫn âm 9,6 tỷ đồng và NPV âm 8,6 tỷ đồng (lãi suất chiết khấu 10%/năm)."));
 body.push(B("Dịch vụ giám sát chỉ hòa vốn hằng tháng khi phục vụ khoảng 420 khách hàng quy đổi, tức khoảng 21.000 người dùng, trong khi với 1 đối tác dự án chỉ đạt khoảng 260 khách hàng quy đổi sau 3 năm."));
 body.push(B("Thí điểm 12 tháng cần 4,6 tỷ đồng, dưới trần 5 tỷ đồng. Rủi ro của giai đoạn thí điểm vì vậy có giới hạn, nhưng chỉ nên thí điểm khi đàm phán được các điều kiện dưới đây."));
-body.push(B("2 biến quyết định là giá thầu phụ và số khách hàng quy đổi một vị trí trực 24/7 phục vụ được. Ở 12.000 yên và 200 khách hàng quy đổi mỗi vị trí, điểm hòa vốn giảm còn khoảng 200 khách hàng quy đổi; kịch bản thuận lợi hoàn vốn trong 3 năm (lũy kế tháng 36 dương 5,4 tỷ đồng)."));
+body.push(B("2 biến quyết định là giá thầu phụ và số khách hàng quy đổi một vị trí trực 24/7 phục vụ được. Ở 12.000 yên và 200 khách hàng quy đổi mỗi vị trí, điểm hòa vốn giảm còn khoảng 200 khách hàng quy đổi; kịch bản thuận lợi hoàn vốn trong 3 năm (lũy kế tháng 36 dương 5,4 tỷ đồng, NPV 4,0 tỷ đồng, hoàn vốn có chiết khấu ở tháng 23)."));
 body.push(B("Kịch bản bất lợi vượt cả 2 trần vốn: cần 17,5 tỷ đồng trong 36 tháng."));
 
 body.push(P("**Điều kiện để triển khai và các mốc dừng (đề xuất):**", { keepNext: true }));
