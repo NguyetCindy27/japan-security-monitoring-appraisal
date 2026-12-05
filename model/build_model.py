@@ -49,7 +49,7 @@ lines=[
 ("• 'Khách hàng quy đổi' = đơn vị tính số khách: 1 khách hàng quy đổi tương ứng 1 khách hàng cuối quy mô khoảng 50 người dùng (mỗi người dùng 1 máy), theo mức giá cho văn phòng 50 máy của dịch vụ SOC99. 'Gói' và 'dịch vụ' chỉ dùng cho sản phẩm thực tế trên thị trường; 'máy' chỉ dùng khi nói về số máy trong văn phòng.",BLK),
 ("• 'Vị trí trực 24/7' = một vị trí công việc duy trì liên tục 8.760 giờ/năm; tính theo giờ công cần khoảng 4,87 người, mô hình dùng 5 người (3 ca 4 kíp).",BLK),
 ("• Trang Dòng tiền hiển thị theo triệu đồng; giá trị lưu trong ô tính bằng đồng. Hàng 'Tháng có dòng tiền ròng dương' hiện '–' cho tháng âm (giá trị ô là 999, dùng để tìm tháng dương đầu tiên).",BLK),
-("• Giá thầu phụ là phần nhóm vận hành tại Việt Nam nhận sau khi trừ phần đối tác Nhật được hưởng do đảm nhận bán hàng và chăm sóc khách hàng. Nhân sự trực 24/7 được tuyển từ tháng 1, trước khi có khách, để đào tạo và chạy thử.",BLK),
+("• Giá thầu phụ là phần nhóm vận hành tại Việt Nam nhận sau khi trừ phần chia cho đối tác Nhật (bù chi phí bán hàng, chăm sóc khách hàng và lợi nhuận của đối tác). Nhân sự trực 24/7 được tuyển từ tháng 1, trước khi có khách, để đào tạo và chạy thử.",BLK),
 ("• Giả định thuế: dịch vụ xuất khẩu chịu thuế GTGT 0% tại Việt Nam nếu đáp ứng điều kiện. Chưa đưa vào mô hình: khoản thuế phía Nhật có thể giữ lại trước khi thanh toán (thuế khấu trừ tại nguồn) và chi phí chốt trước tỷ giá để tránh biến động (phòng ngừa rủi ro tỷ giá).",BLK),
 ("",BLK),
 ("Các trang",H2),
@@ -93,7 +93,7 @@ def inp(key,label,unit,lo,ba,hi,src,fmt=INT,key_param=False):
     c=ts.cell(row=r,column=7,value=src); c.font=BLK; c.alignment=WRAP
     P[key]=f"'Thông số'!$F${r}"; r+=1
 section("Giá và thị trường")
-inp("price","Giá thầu phụ mỗi khách hàng quy đổi mỗi tháng","yên",8000,10000,12000,"Dịch vụ SOC99 có phí vận hành giám sát 20.000 yên/tháng cho văn phòng 50 máy (danh sách dịch vụ Otasuketai Loại 2, IPA, 6/11/2026). Giá thầu phụ giả định bằng 40–60% phí này; đối tác Nhật được hưởng phần còn lại do đảm nhận bán hàng và chăm sóc khách hàng.",key_param=True)
+inp("price","Giá thầu phụ mỗi khách hàng quy đổi mỗi tháng","yên",8000,10000,12000,"Dịch vụ SOC99 có phí vận hành giám sát 20.000 yên/tháng cho văn phòng 50 máy (danh sách dịch vụ Otasuketai Loại 2, IPA, 6/11/2026). Chưa có số liệu công khai về tỷ lệ chia doanh thu, nên mô hình xét 40%, 50% và 60% phí này (bất lợi, cơ sở, thuận lợi); phần còn lại chia cho đối tác Nhật để bù chi phí bán hàng, chăm sóc khách hàng và lợi nhuận của đối tác.",key_param=True)
 inp("fx","Tỷ giá","VND/yên",145,158,170,"Vietcombank, mua chuyển khoản: 159,63 (3/7/2026), 156,59 (24/7/2026), 159,93 (1/8/2026). Kịch bản bất lợi: yên mất giá.",fmt='0.00')
 inp("new","Số khách hàng quy đổi mới mỗi tháng (1 đối tác)","khách hàng",6,10,15,"Giả định. Bối cảnh: khoảng 9.200 doanh nghiệp đang sử dụng dịch vụ Otasuketai (IPA, 7/2026); tỷ lệ sử dụng 8,8% ở doanh nghiệp trên 101 lao động, dưới 1% ở doanh nghiệp quy mô nhỏ (IPA 2024).",key_param=True)
 inp("start","Tháng bắt đầu có khách (tháng thứ mấy của dự án)","tháng",6,4,3,"Giả định: 3–5 tháng để ký hợp đồng, kết nối hệ thống và thử nghiệm với đối tác.")
@@ -194,7 +194,7 @@ items=[
 ("Dòng tiền lũy kế cuối tháng 36 (tỷ đồng)",f"='Dòng tiền'!{last}{R['Dòng tiền lũy kế (VND)']}/1e9",TY,"Dương nghĩa là đã thu hồi vốn trong 36 tháng."),
 ("NPV 36 tháng (tỷ đồng)",f"=SUM({rng('Dòng tiền ròng chiết khấu (VND)')})/1e9",TY,"Giá trị hiện tại thuần của dòng tiền 36 tháng, chiết khấu theo lãi suất ở trang Thông số; chưa tính giá trị sau tháng 36."),
 ("IRR (%/năm)",f"=IFERROR((1+IRR({rng('Dòng tiền ròng (VND)')},0.01))^12-1,\"Không xác định\")",'0.0%',"Quy đổi từ IRR theo tháng. Không xác định khi dòng tiền ròng chưa chuyển sang dương đủ để bù phần đã chi."),
-("Thời gian hoàn vốn có chiết khấu",f"=IF(MIN({rng('Tháng hoàn vốn có chiết khấu (đánh dấu)')})=999,\"Chưa hoàn vốn\",\"Tháng \"&MIN({rng('Tháng hoàn vốn có chiết khấu (đánh dấu)')}))",'0',"Tháng đầu tiên dòng tiền chiết khấu lũy kế không còn âm; 'Chưa hoàn vốn' nghĩa là chưa đạt trong 36 tháng."),
+("Thời gian hoàn vốn có chiết khấu",f"=IF(MIN({rng('Tháng hoàn vốn có chiết khấu (đánh dấu)')})=999,\"Chưa hoàn vốn\",\"Tháng thứ \"&MIN({rng('Tháng hoàn vốn có chiết khấu (đánh dấu)')}))",'0',"Tháng đầu tiên dòng tiền chiết khấu lũy kế không còn âm; 'Chưa hoàn vốn' nghĩa là chưa đạt trong 36 tháng."),
 ("Số khách hàng quy đổi đang phục vụ cuối tháng 36",f"='Dòng tiền'!{last}{R['Khách hàng quy đổi đang phục vụ (cuối tháng)']}",'0',""),
 ("Số khách hàng quy đổi cần để hòa vốn hằng tháng, chỉ dịch vụ giám sát (năm 1)","='Hòa vốn'!C5",'0',"Xem trang 'Hòa vốn'."),
 ("Kiểm tra giới hạn vốn đợt đầu (5 tỷ trong 12 tháng)",None,None,""),
