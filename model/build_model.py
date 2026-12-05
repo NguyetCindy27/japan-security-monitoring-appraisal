@@ -45,15 +45,15 @@ lines=[
 ("Cách đọc",H2),
 ("• Chữ xanh dương: thông số nhập tay (đổi được). Chữ đen: công thức. Chữ xanh lá: lấy từ trang khác. Ô nền vàng: thông số then chốt hoặc chưa có nguồn đáng tin.",BLK),
 ("• Đổi kịch bản ở ô D3 trang 'Thông số' (1 = bất lợi, 2 = cơ sở, 3 = thuận lợi). Mọi trang tự tính lại.",BLK),
-("• Đơn vị: tiền đồng (VND) trừ khi ghi yên. Dòng tiền trước thuế thu nhập doanh nghiệp; chưa tính thuế khấu trừ tại nguồn tại Nhật.",BLK),
-("• 'Khách hàng quy đổi' = đơn vị tính số khách: 1 khách hàng quy đổi tương ứng 1 khách hàng cuối quy mô khoảng 50 người dùng (mỗi người dùng 1 máy), theo bậc giá 50 máy của dịch vụ SOC99. 'Gói' và 'dịch vụ' chỉ dùng cho sản phẩm thực tế trên thị trường; 'máy' chỉ dùng khi nói về bậc giá.",BLK),
+("• Đơn vị: tiền đồng (VND) trừ khi ghi yên. Dòng tiền trước thuế thu nhập doanh nghiệp; chưa tính khoản thuế phía Nhật có thể giữ lại trước khi thanh toán cho công ty Việt Nam (thuế khấu trừ tại nguồn).",BLK),
+("• 'Khách hàng quy đổi' = đơn vị tính số khách: 1 khách hàng quy đổi tương ứng 1 khách hàng cuối quy mô khoảng 50 người dùng (mỗi người dùng 1 máy), theo mức giá cho văn phòng 50 máy của dịch vụ SOC99. 'Gói' và 'dịch vụ' chỉ dùng cho sản phẩm thực tế trên thị trường; 'máy' chỉ dùng khi nói về số máy trong văn phòng.",BLK),
 ("• 'Vị trí trực 24/7' = một vị trí công việc duy trì liên tục 8.760 giờ/năm; tính theo giờ công cần khoảng 4,87 người, mô hình dùng 5 người (3 ca 4 kíp).",BLK),
 ("• Trang Dòng tiền hiển thị theo triệu đồng; giá trị lưu trong ô tính bằng đồng. Hàng 'Tháng có dòng tiền ròng dương' hiện '–' cho tháng âm (giá trị ô là 999, dùng để tìm tháng dương đầu tiên).",BLK),
-("• Giá thầu phụ là phần nhóm vận hành tại Việt Nam nhận sau khi đối tác Nhật giữ phần của họ. Nhân sự trực 24/7 được tuyển từ tháng 1, trước khi có khách, để đào tạo và chạy thử.",BLK),
-("• Giả định thuế: dịch vụ xuất khẩu chịu thuế GTGT 0% tại Việt Nam nếu đáp ứng điều kiện. Chưa đưa vào mô hình: thuế khấu trừ tại nguồn tại Nhật và chi phí phòng ngừa rủi ro tỷ giá.",BLK),
+("• Giá thầu phụ là phần nhóm vận hành tại Việt Nam nhận sau khi trừ phần đối tác Nhật được hưởng do đảm nhận bán hàng và chăm sóc khách hàng. Nhân sự trực 24/7 được tuyển từ tháng 1, trước khi có khách, để đào tạo và chạy thử.",BLK),
+("• Giả định thuế: dịch vụ xuất khẩu chịu thuế GTGT 0% tại Việt Nam nếu đáp ứng điều kiện. Chưa đưa vào mô hình: khoản thuế phía Nhật có thể giữ lại trước khi thanh toán (thuế khấu trừ tại nguồn) và chi phí chốt trước tỷ giá để tránh biến động (phòng ngừa rủi ro tỷ giá).",BLK),
 ("",BLK),
 ("Các trang",H2),
-("Tóm tắt: kết quả chính (nhu cầu vốn, NPV, IRR, thời gian hoàn vốn có chiết khấu), kiểm tra ngưỡng vốn, biểu đồ dòng tiền lũy kế.",BLK),
+("Tóm tắt: kết quả chính (nhu cầu vốn, NPV, IRR, thời gian hoàn vốn có chiết khấu), kiểm tra giới hạn vốn, biểu đồ dòng tiền lũy kế.",BLK),
 ("Thông số: toàn bộ thông số, 3 kịch bản, nguồn từng dòng.",BLK),
 ("Dòng tiền: dòng tiền 36 tháng, kèm dòng tiền chiết khấu theo lãi suất 10%/năm.",BLK),
 ("Hòa vốn: số khách hàng quy đổi cần để hòa vốn hằng tháng theo giá thầu phụ, năng lực giám sát và tỷ giá.",BLK),
@@ -93,9 +93,9 @@ def inp(key,label,unit,lo,ba,hi,src,fmt=INT,key_param=False):
     c=ts.cell(row=r,column=7,value=src); c.font=BLK; c.alignment=WRAP
     P[key]=f"'Thông số'!$F${r}"; r+=1
 section("Giá và thị trường")
-inp("price","Giá thầu phụ mỗi khách hàng quy đổi mỗi tháng","yên",8000,10000,12000,"Dịch vụ SOC99 (50 máy) có phần vận hành giám sát 20.000 yên/tháng (IPA, 6/11/2026). Giá thầu phụ giả định bằng 40–60% phần này; nhà cung cấp Nhật giữ phần còn lại cho bán hàng và chăm sóc khách hàng.",key_param=True)
+inp("price","Giá thầu phụ mỗi khách hàng quy đổi mỗi tháng","yên",8000,10000,12000,"Dịch vụ SOC99 có phí vận hành giám sát 20.000 yên/tháng cho văn phòng 50 máy (danh sách dịch vụ Otasuketai Loại 2, IPA, 6/11/2026). Giá thầu phụ giả định bằng 40–60% phí này; đối tác Nhật được hưởng phần còn lại do đảm nhận bán hàng và chăm sóc khách hàng.",key_param=True)
 inp("fx","Tỷ giá","VND/yên",145,158,170,"Vietcombank, mua chuyển khoản: 159,63 (3/7/2026), 156,59 (24/7/2026), 159,93 (1/8/2026). Kịch bản bất lợi: yên mất giá.",fmt='0.00')
-inp("new","Số khách hàng quy đổi mới mỗi tháng (1 đối tác)","khách hàng",6,10,15,"Giả định. Bối cảnh: khoảng 9.200 doanh nghiệp đã dùng Otasuketai (IPA, 7/2026); tỷ lệ dùng 8,8% ở doanh nghiệp trên 101 lao động, dưới 1% ở doanh nghiệp quy mô nhỏ (IPA 2024).",key_param=True)
+inp("new","Số khách hàng quy đổi mới mỗi tháng (1 đối tác)","khách hàng",6,10,15,"Giả định. Bối cảnh: khoảng 9.200 doanh nghiệp đang sử dụng dịch vụ Otasuketai (IPA, 7/2026); tỷ lệ sử dụng 8,8% ở doanh nghiệp trên 101 lao động, dưới 1% ở doanh nghiệp quy mô nhỏ (IPA 2024).",key_param=True)
 inp("start","Tháng bắt đầu có khách (tháng thứ mấy của dự án)","tháng",6,4,3,"Giả định: 3–5 tháng để ký hợp đồng, kết nối hệ thống và thử nghiệm với đối tác.")
 inp("churn","Tỷ lệ khách rời đi mỗi tháng","%",0.025,0.015,0.01,"Giả định. Trợ cấp chỉ trả phí tối đa 2 năm, nên rủi ro rời đi tăng từ năm thứ 3; chưa có số liệu duy trì khách hàng.",fmt=PCT,key_param=True)
 inp("star_start","Tháng bắt đầu có hồ sơ đánh giá SCS (tháng thứ mấy của dự án)","tháng",7,4,3,"Giả định: SCS dự kiến nhận hồ sơ từ 3/2027 (IPA); cần thêm thời gian để đối tác đưa hồ sơ sang.")
@@ -123,13 +123,13 @@ section("Chi phí khác")
 inp("tools","Công cụ và nền tảng (phần dùng chung)","VND/tháng",40e6,30e6,20e6,"Giả định: phần phân bổ nền tảng giám sát sẵn có của tập đoàn; công cụ đầu cuối và UTM thuộc đối tác Nhật.",fmt=VND,key_param=True)
 inp("partner","Quản lý đối tác, đi lại Nhật","VND/tháng",25e6,20e6,15e6,"Giả định.",fmt=VND)
 inp("setup","Chi phí thiết lập ban đầu (tháng 1)","VND",1.5e9,1.2e9,0.9e9,"Giả định: phòng vận hành bảo mật, chứng nhận ISO 27001, hợp đồng và rà soát pháp lý về dữ liệu cá nhân Nhật (APPI).",fmt=VND,key_param=True)
-section("Ngưỡng vốn")
-inp("gate1","Trần nhu cầu vốn đợt đầu (12 tháng)","VND",5e9,5e9,5e9,"Theo câu hỏi đầu tư.",fmt=VND)
-inp("gate2","Trần nhu cầu vốn toàn dự án (36 tháng)","VND",15e9,15e9,15e9,"Theo câu hỏi đầu tư.",fmt=VND)
+section("Giới hạn vốn")
+inp("gate1","Giới hạn vốn đợt đầu (12 tháng)","VND",5e9,5e9,5e9,"Theo câu hỏi đầu tư.",fmt=VND)
+inp("gate2","Giới hạn vốn toàn dự án (36 tháng)","VND",15e9,15e9,15e9,"Theo câu hỏi đầu tư.",fmt=VND)
 section("So sánh với Nhật")
 inp("jp_sal","Lương năm nhóm nghề vận hành và quản lý CNTT tại Nhật","yên/năm",6098000,6098000,6098000,"Bộ Y tế, Lao động và Phúc lợi Nhật, job tag (shigoto.mhlw.go.jp, nghề 319): 6.098.000 yên/năm (khảo sát lương 2025, gồm làm thêm và thưởng).")
 inp("jp_bur","Phí bảo hiểm phía doanh nghiệp tại Nhật","%",0.16,0.16,0.16,"Năm 2026 tại Tokyo: y tế 4,925% (tỷ lệ 9,85% chia đôi), hưu trí 9,15%, đóng góp hỗ trợ nuôi con; cộng bảo hiểm việc làm và tai nạn lao động (chưa đối chiếu văn bản 2026). Nguồn: kyoukaikenpo.or.jp, Money Forward (2026).",fmt=PCT,key_param=True)
-inp("soc_ops","Phần vận hành giám sát trong giá bán (bậc giá 50 máy, tương ứng 1 khách hàng quy đổi)","yên/tháng",20000,20000,20000,"SOC99(50), IPA 6/11/2026.")
+inp("soc_ops","Phí vận hành giám sát trong giá bán (văn phòng 50 máy, tương ứng 1 khách hàng quy đổi)","yên/tháng",20000,20000,20000,"SOC99(50), IPA 6/11/2026.")
 section("Chỉ tiêu hiệu quả")
 inp("disc","Lãi suất chiết khấu","%/năm",0.10,0.10,0.10,"Giả định: chi phí vốn 10%/năm, cùng mức với dự án đào tạo nhân lực; thay bằng chi phí vốn của tập đoàn khi có. Giữ nguyên ở cả 3 kịch bản để kết quả chỉ khác nhau do vận hành.",fmt=PCT)
 ts.freeze_panes="A6"
@@ -197,8 +197,8 @@ items=[
 ("Thời gian hoàn vốn có chiết khấu",f"=IF(MIN({rng('Tháng hoàn vốn có chiết khấu (đánh dấu)')})=999,\"Chưa hoàn vốn\",\"Tháng \"&MIN({rng('Tháng hoàn vốn có chiết khấu (đánh dấu)')}))",'0',"Tháng đầu tiên dòng tiền chiết khấu lũy kế không còn âm; 'Chưa hoàn vốn' nghĩa là chưa đạt trong 36 tháng."),
 ("Số khách hàng quy đổi đang phục vụ cuối tháng 36",f"='Dòng tiền'!{last}{R['Khách hàng quy đổi đang phục vụ (cuối tháng)']}",'0',""),
 ("Số khách hàng quy đổi cần để hòa vốn hằng tháng, chỉ dịch vụ giám sát (năm 1)","='Hòa vốn'!C5",'0',"Xem trang 'Hòa vốn'."),
-("Kiểm tra trần vốn đợt đầu (5 tỷ trong 12 tháng)",None,None,""),
-("Kiểm tra trần vốn toàn dự án (15 tỷ)",None,None,""),
+("Kiểm tra giới hạn vốn đợt đầu (5 tỷ trong 12 tháng)",None,None,""),
+("Kiểm tra giới hạn vốn toàn dự án (15 tỷ)",None,None,""),
 ]
 rr=4
 for lab,fml,fmt,note in items:
@@ -207,8 +207,8 @@ for lab,fml,fmt,note in items:
     put(tt,f"C{rr}",note,BLK,al=WRAP)
     rr+=1
 RT={lab:4+i for i,(lab,_,_,_) in enumerate(items)}
-put(tt,f"B{RT['Kiểm tra trần vốn đợt đầu (5 tỷ trong 12 tháng)']}",f"=IF(B{RT['Nhu cầu vốn tối đa trong 12 tháng đầu (tỷ đồng)']}*1e9<={P['gate1']},\"Trong trần\",\"Vượt trần: cần phê duyệt lại\")")
-put(tt,f"B{RT['Kiểm tra trần vốn toàn dự án (15 tỷ)']}",f"=IF(B{RT['Nhu cầu vốn tối đa trong 36 tháng (tỷ đồng)']}*1e9<={P['gate2']},\"Trong trần\",\"Vượt trần: dừng\")")
+put(tt,f"B{RT['Kiểm tra giới hạn vốn đợt đầu (5 tỷ trong 12 tháng)']}",f"=IF(B{RT['Nhu cầu vốn tối đa trong 12 tháng đầu (tỷ đồng)']}*1e9<={P['gate1']},\"Không vượt giới hạn\",\"Vượt giới hạn: cần phê duyệt lại\")")
+put(tt,f"B{RT['Kiểm tra giới hạn vốn toàn dự án (15 tỷ)']}",f"=IF(B{RT['Nhu cầu vốn tối đa trong 36 tháng (tỷ đồng)']}*1e9<={P['gate2']},\"Không vượt giới hạn\",\"Vượt giới hạn: dừng\")")
 CH=rr+1   # chart block starts two rows below the last item
 put(tt,f"A{CH}","Dòng tiền lũy kế (tỷ đồng) theo tháng",H2)
 for m in range(1,M+1):
@@ -279,7 +279,7 @@ put(hv,"A25","Một vị trí trực 24/7 đạt công suất giả định (nă
 put(hv,"A26","Doanh thu của vị trí trực đạt công suất giả định (VND/tháng)"); put(hv,"B26",f"={P['cap']}*{P['price']}*{P['fx']}",BLK,VND)
 put(hv,"A27","Biến phí của một vị trí, gồm phần chuyên viên cấp 2 và điều phối viên (VND/tháng)")
 put(hv,"B27",f"=({P['fte']}*{P['l1']}*(1+{P['night']})+{P['l2']}/{P['l2r']}+{P['jp']}/{P['jpr']})*{lf}*(1+{P['ovh']})",BLK,VND)
-put(hv,"A28","Số dư đảm phí mỗi vị trí (VND/tháng)",B); put(hv,"B28","=B26-B27",B,VND)
+put(hv,"A28","Số dư đảm phí mỗi vị trí = doanh thu − biến phí, phần còn lại để bù chi phí cố định (VND/tháng)",B); put(hv,"B28","=B26-B27",B,VND)
 put(hv,"A29","Giá thầu phụ tối thiểu để vị trí trực đạt công suất giả định tự bù chi phí (yên/khách hàng quy đổi)",B); put(hv,"B29",f"=B27/({P['cap']}*{P['fx']})",B,INT)
 for c in "BCD": hv.column_dimensions[c].width=16
 
@@ -291,7 +291,7 @@ rows_sn=[
 ("Lương năm tại Nhật (yên)",f"={P['jp_sal']}",INT),
 ("Tổng chi phí sử dụng lao động một người tại Nhật mỗi tháng (yên)",f"=B3*(1+{P['jp_bur']})/12",INT),
 ("Chi phí một vị trí 24/7 tại Nhật mỗi tháng (yên)",f"=B4*{P['fte']}",INT),
-("Phần vận hành giám sát trong giá bán bậc 50 máy (yên/tháng)",f"={P['soc_ops']}",INT),
+("Phí vận hành giám sát trong giá bán cho văn phòng 50 máy (yên/tháng)",f"={P['soc_ops']}",INT),
 ("Số khách hàng quy đổi trên mỗi vị trí trực để phí vận hành giám sát bù chi phí nhân sự trực tại Nhật",f"=B5/B6",'0'),
 ("",None,None),
 ("Tổng chi phí sử dụng lao động một chuyên viên giám sát cấp 1 tại Việt Nam mỗi tháng (VND)",f"={P['l1']}*(1+{P['night']})*{lf}",VND),
@@ -330,7 +330,7 @@ put(bg,f"A{sr}","Thống kê",H2)
 A=f"$A$4:$A${last_bg}"; F=f"$F$4:$F${last_bg}"; G=f"$G$4:$G${last_bg}"; H_=f"$H$4:$H${last_bg}"
 stats=[
 ("Số dịch vụ Loại 1 giám sát mạng",f"=COUNTIF({A},\"Loại 1 - giám sát mạng\")",'0'),
-("… trong đó phí tháng đúng mức trần 10.000 yên",f"=COUNTIFS({A},\"Loại 1 - giám sát mạng\",{G},10000)",'0'),
+("… trong đó phí tháng đúng giá trần 10.000 yên",f"=COUNTIFS({A},\"Loại 1 - giám sát mạng\",{G},10000)",'0'),
 ("Số dịch vụ Loại 1 giám sát thiết bị đầu cuối",f"=COUNTIF({A},\"Loại 1 - giám sát thiết bị đầu cuối\")",'0'),
 ("Phí thấp nhất mỗi thiết bị, Loại 1 giám sát đầu cuối (yên)",f"=MIN(H{EP_A}:H{EP_B})",INT),
 ("Phí cao nhất mỗi thiết bị, Loại 1 giám sát đầu cuối (yên)",f"=MAX(H{EP_A}:H{EP_B})",INT),
