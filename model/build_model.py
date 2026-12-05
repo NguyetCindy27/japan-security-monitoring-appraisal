@@ -35,7 +35,7 @@ lines=[
 ("Câu hỏi đầu tư",H2),
 ("Có nên đầu tư một khoản vốn có giới hạn (tối đa 15 tỷ đồng trong 3 năm, đợt đầu tối đa 5 tỷ đồng cho 12 tháng thí điểm với 1 đối tác Nhật) để mở rộng năng lực giám sát sẵn có sang phục vụ thị trường Nhật, với vai trò nhà thầu phụ cho các nhà cung cấp dịch vụ an ninh mạng Nhật phục vụ doanh nghiệp vừa và nhỏ, hay chưa nên? Nếu triển khai, giá thầu phụ và số khách hàng tối thiểu cần đạt để hoàn vốn là bao nhiêu?",BLK),
 ("",BLK),
-("Doanh nghiệp đầu tư là một tập đoàn công nghệ Việt Nam đã có dịch vụ giám sát an ninh mạng trong nước; số liệu thị trường được dẫn nguồn; thông số chưa có dữ liệu trực tiếp được ghi là giả định và kiểm tra bằng phân tích độ nhạy.",B),
+("Doanh nghiệp đầu tư là một tập đoàn công nghệ Việt Nam đã có dịch vụ giám sát an ninh mạng trong nước; số liệu thị trường được dẫn nguồn; thông số chưa có dữ liệu trực tiếp được ghi là giả định và đánh giá mức ảnh hưởng bằng phân tích độ nhạy.",B),
 ("",BLK),
 ("Mô hình hợp tác",H2),
 ("• Doanh nghiệp vừa và nhỏ ở Nhật (khách hàng cuối) mua gói dịch vụ của nhà cung cấp dịch vụ an ninh mạng Nhật có gói dịch vụ đăng ký trong chương trình Otasuketai của IPA (đối tác). Đối tác bán hàng, ký hợp đồng và làm việc trực tiếp với khách hàng.",BLK),
@@ -56,12 +56,12 @@ lines=[
 ("Tóm tắt: kết quả chính (nhu cầu vốn, NPV, IRR, thời gian hoàn vốn có chiết khấu), kiểm tra ngưỡng vốn, biểu đồ dòng tiền lũy kế.",BLK),
 ("Thông số: toàn bộ thông số, 3 kịch bản, nguồn từng dòng.",BLK),
 ("Dòng tiền: dòng tiền 36 tháng, kèm dòng tiền chiết khấu theo lãi suất 10%/năm.",BLK),
-("Hòa vốn: số khách hàng quy đổi cần để hòa vốn hằng tháng theo giá thầu phụ, năng lực mỗi vị trí trực và tỷ giá.",BLK),
-("So sánh chi phí nhân sự: chi phí một nhân sự trực đặt tại Nhật so với tại Việt Nam; năng lực mỗi vị trí suy ra từ giá Nhật.",BLK),
+("Hòa vốn: số khách hàng quy đổi cần để hòa vốn hằng tháng theo giá thầu phụ, năng lực giám sát và tỷ giá.",BLK),
+("So sánh chi phí nhân sự: chi phí một nhân sự trực đặt tại Nhật so với tại Việt Nam; năng lực giám sát suy ra từ giá Nhật.",BLK),
 ("Bảng giá Otasuketai: 96 dịch vụ Otasuketai (IPA, 11–12/2026) và thống kê giá.",BLK),
 ("",BLK),
 ("Giới hạn",H2),
-("• Năng lực mỗi vị trí trực, tỷ lệ chia doanh thu với đối tác, chi phí thiết lập, công cụ và lương nhân sự tiếng Nhật chưa có nguồn công khai trực tiếp: đã đánh dấu vàng và chạy độ nhạy.",BLK),
+("• Năng lực giám sát, tỷ lệ chia doanh thu với đối tác, chi phí thiết lập, công cụ và lương nhân sự tiếng Nhật chưa có nguồn công khai trực tiếp: đã đánh dấu vàng và đánh giá mức ảnh hưởng bằng phân tích độ nhạy.",BLK),
 ("• Phí bảo hiểm phía doanh nghiệp tại Nhật (16%): phần y tế và hưu trí năm 2026 có nguồn; bảo hiểm việc làm và tai nạn lao động năm 2026 chưa đối chiếu văn bản gốc.",BLK),
 ("",BLK),
 ("Viết tắt",H2),
@@ -259,7 +259,7 @@ for k,(key,p,fx,cp) in enumerate(combos):
 put(hv,"C5",CC["cur"],BLK,'0',fill=GREY)
 put(hv,f"A{N0-3}","Bảng phụ (chữ xám): mỗi cột là một tổ hợp giá, tỷ giá, năng lực; ô = N nếu hòa vốn, 99999 nếu chưa.",Font(name="Arial",size=8,color="808080"))
 # grid 1: price x cap
-put(hv,"A8","Số khách hàng quy đổi cần theo giá thầu phụ và năng lực mỗi vị trí (tỷ giá theo kịch bản)",H2)
+put(hv,"A8","Số khách hàng quy đổi cần theo giá thầu phụ và năng lực giám sát (tỷ giá theo kịch bản)",H2)
 put(hv,"A9","Giá thầu phụ (yên/khách hàng quy đổi/tháng) \\ khách hàng quy đổi mỗi vị trí",B)
 for j,cp in enumerate(caps): put(hv,f"{L(j+2)}9",cp,B,'0')
 for i,p in enumerate(prices):
@@ -301,7 +301,7 @@ rows_sn=[
 for i,(lab,fml,fmt) in enumerate(rows_sn,3):
     put(sn,f"A{i}",lab,BLK)
     if fml: put(sn,f"B{i}",fml,BLK,fmt)
-put(sn,"A13","Đọc kết quả: nếu nhà cung cấp Nhật dùng người trực tại Nhật, họ cần khoảng giá trị ở B7 khách hàng quy đổi mỗi vị trí chỉ để bù lương. Con số này là mốc để đặt năng lực mỗi vị trí trong mô hình (100–200 khách hàng quy đổi). Nhân sự đặt tại Nhật (nếu có, ở giai đoạn sau) tính theo lương Nhật như trên, không theo lương Việt Nam.",BLK,al=WRAP)
+put(sn,"A13","Đọc kết quả: nếu nhà cung cấp Nhật dùng người trực tại Nhật, họ cần khoảng giá trị ở B7 khách hàng quy đổi mỗi vị trí chỉ để bù lương. Con số này là mốc để đặt năng lực giám sát trong mô hình (100–200 khách hàng quy đổi). Nhân sự đặt tại Nhật (nếu có, ở giai đoạn sau) tính theo lương Nhật như trên, không theo lương Việt Nam.",BLK,al=WRAP)
 sn.row_dimensions[13].height=60
 
 # ---------------- Bảng giá Otasuketai

@@ -52,7 +52,7 @@ body.push(new Paragraph({ children: runs("Người thực hiện: Trần Ánh Ng
 
 body.push(H1("1. Đặt vấn đề"));
 body.push(P("Báo cáo trả lời câu hỏi đầu tư sau.")); body.push(P("Có nên đầu tư một khoản vốn có giới hạn (tối đa 15 tỷ đồng trong 3 năm, đợt đầu tối đa 5 tỷ đồng cho 12 tháng thí điểm với 1 đối tác Nhật) để mở rộng năng lực giám sát an ninh mạng sẵn có sang thị trường Nhật hay chưa? Nếu triển khai, giá thầu phụ và số khách hàng tối thiểu cần đạt để hoàn vốn là bao nhiêu?"));
-body.push(P("**Doanh nghiệp đầu tư là một tập đoàn công nghệ Việt Nam đã có dịch vụ giám sát an ninh mạng trong nước; số liệu thị trường được dẫn nguồn; thông số chưa có dữ liệu trực tiếp được ghi là giả định và kiểm tra bằng phân tích độ nhạy.**"));
+body.push(P("**Doanh nghiệp đầu tư là một tập đoàn công nghệ Việt Nam đã có dịch vụ giám sát an ninh mạng trong nước; số liệu thị trường được dẫn nguồn; thông số chưa có dữ liệu trực tiếp được ghi là giả định và đánh giá mức ảnh hưởng bằng phân tích độ nhạy.**"));
 body.push(B("Doanh nghiệp đã có nền tảng giám sát và dịch vụ giám sát, xử lý sự cố 24/7 trong nước. Khoản đầu tư là phần mở rộng, không xây từ đầu."));
 body.push(B("Mô hình hợp tác: doanh nghiệp vừa và nhỏ ở Nhật (khách hàng cuối) mua gói dịch vụ của nhà cung cấp dịch vụ an ninh mạng Nhật (đối tác). Đối tác bán hàng, ký hợp đồng và làm việc trực tiếp với khách hàng; thiết bị và phần mềm đặt tại doanh nghiệp khách hàng, cảnh báo được gửi về trung tâm giám sát tại Việt Nam. Nhóm vận hành tại Việt Nam nhận cảnh báo, phân tích, xử lý ban đầu, và hỗ trợ kỹ thuật cho hồ sơ đánh giá bảo mật chuỗi cung ứng (SCS, các mức ★)."));
 body.push(B("Dòng tiền tính theo tháng trong 36 tháng, bằng đồng, trước thuế thu nhập doanh nghiệp. Doanh thu nhận bằng yên."));
@@ -69,13 +69,13 @@ body.push(NOTE("¹ Otasuketai: tên chương trình, giữ nguyên cách đọc 
 
 
 body.push(H1("3. Dữ liệu và phương pháp"));
-body.push(P("Mô hình đi theo 6 bước, mỗi bước dùng số liệu có nguồn; thông số chưa có nguồn được đánh dấu trong file Excel và chạy độ nhạy."));
-body.push(N("**Nhu cầu:** khảo sát 4.191 doanh nghiệp vừa và nhỏ của IPA [3], thống kê mã độc tống tiền của cảnh sát Nhật [1], số doanh nghiệp theo quy mô [9][10]."));
-body.push(N("**Giá bán:** 96 dịch vụ Otasuketai trên trang so sánh và danh sách của IPA [7][8]; suy ra giá thầu phụ từ phần phí vận hành giám sát."));
-body.push(N("**Chi phí nhân sự:** lương từ tin tuyển dụng và báo cáo lương tại Việt Nam, lương nhóm nghề tại Nhật [17][18][19][20]; cộng bảo hiểm bắt buộc, kinh phí công đoàn, phụ cấp làm đêm [16]."));
-body.push(N("**Năng lực một vị trí trực 24/7:** chưa có số đo trực tiếp, nên suy ra từ giá và lương tại Nhật."));
-body.push(N("**Dòng tiền:** tính theo tháng trong 36 tháng, doanh thu bằng yên quy đổi theo tỷ giá Vietcombank [15], chi phí bằng đồng; chiết khấu theo lãi suất 10%/năm để tính NPV, IRR và thời gian hoàn vốn có chiết khấu."));
-body.push(N("**Kịch bản và độ nhạy:** 3 kịch bản bất lợi, cơ sở, thuận lợi đổi đồng thời giá, tỷ giá, số khách, năng lực vị trí trực, lương và chi phí; thêm bảng số khách hàng quy đổi hòa vốn theo giá thầu phụ, năng lực và tỷ giá."));
+body.push(P("Mô hình đi theo 6 bước, mỗi bước dùng số liệu có nguồn; thông số chưa có nguồn được đánh dấu trong file Excel và đánh giá mức ảnh hưởng bằng phân tích độ nhạy."));
+body.push(N("**Nhu cầu:** chia khách hàng tiềm năng theo quy mô doanh nghiệp, xét động lực mua của từng nhóm. Dữ liệu: số vụ mã độc tống tiền năm 2025 (Sách trắng 2026, Cục Cảnh sát Quốc gia Nhật) [1]; tỷ lệ doanh nghiệp đã dùng dịch vụ Otasuketai (Khảo sát bảo mật doanh nghiệp vừa và nhỏ 2024, IPA, 4.191 doanh nghiệp) [3]; số doanh nghiệp theo quy mô (Thống kê số doanh nghiệp 2021, Cục Doanh nghiệp vừa và nhỏ Nhật) [9][10]."));
+body.push(N("**Giá thầu phụ:** lấy phần phí vận hành giám sát trong giá bán, trừ phần đối tác giữ lại cho bán hàng, chăm sóc khách hàng và lợi nhuận. Dữ liệu: giá bán của 96 dịch vụ (Danh sách và trang so sánh dịch vụ Otasuketai, IPA, 11–12/2026) [7][8]."));
+body.push(N("**Chi phí nhân sự:** tính tổng chi phí sử dụng lao động của một chuyên viên giám sát tại Việt Nam (lương cộng bảo hiểm bắt buộc, kinh phí công đoàn, phụ cấp làm đêm), sau đó so với chi phí của một nhân sự vận hành CNTT tại Nhật. Dữ liệu: lương chuyên viên giám sát tại Việt Nam (tin tuyển dụng trên Glints, CareerLink; Báo cáo lương IT 2024–2025, ITviec) [18][19][20]; lương nhóm nghề vận hành CNTT tại Nhật (job tag, Bộ Y tế, Lao động và Phúc lợi Nhật) [17]; tỷ lệ bảo hiểm (MISA) [16]."));
+body.push(N("**Năng lực giám sát:** ước lượng số khách hàng mà một vị trí giám sát trực 24/7 phục vụ được. Chưa có số đo trực tiếp, nên suy ra từ phí vận hành giám sát (bước 2) và chi phí nhân sự tại Nhật (bước 3)."));
+body.push(N("**Dòng tiền:** lập dòng tiền theo tháng trong 36 tháng, doanh thu bằng yên, chi phí bằng đồng; chiết khấu theo lãi suất 10%/năm để tính NPV, IRR và thời gian hoàn vốn có chiết khấu. Dữ liệu: tỷ giá yên (Vietcombank, 7–8/2026) [15]; kết quả bước 1–4."));
+body.push(N("**Kịch bản và độ nhạy:** so sánh 3 kịch bản bất lợi, cơ sở, thuận lợi, đổi đồng thời giá, tỷ giá, số khách, năng lực giám sát, lương và chi phí; tính số khách hàng quy đổi hòa vốn theo giá thầu phụ, năng lực giám sát và tỷ giá. Dữ liệu: mô hình Excel lập từ bước 1–5."));
 
 body.push(H1("4. Nhu cầu theo nhóm doanh nghiệp"));
 body.push(P("Nhóm doanh nghiệp vừa có khả năng tạo lợi nhuận cao nhất cho nhà thầu phụ Việt Nam; nhóm tầm trung trả nhiều hơn mỗi khách nhưng cạnh tranh gắt và thiếu số liệu."));
@@ -119,7 +119,7 @@ body.push(B("Toàn bộ nhóm vận hành đặt tại Việt Nam, không tuyể
 body.push(B("Điều phối viên song ngữ Việt – Nhật là đầu mối với đối tác: nhận yêu cầu, viết báo cáo sự cố bằng tiếng Nhật và tham gia họp. Người này làm giờ hành chính theo giờ Nhật; sự cố ngoài giờ được chuyên viên cấp 2 báo bằng văn bản theo mẫu. Nếu đối tác yêu cầu liên lạc bằng tiếng Nhật 24/7, cần 4–5 điều phối viên và chi phí tăng đáng kể."));
 body.push(B("Trong báo cáo, \"vị trí trực 24/7\" là một vị trí công việc được duy trì liên tục 8.760 giờ/năm, là đơn vị tính năng lực vận hành chứ không phải một người; tính theo giờ công cần khoảng 4,87 người, mô hình lấy 5 người (3 ca 4 kíp)."));
 body.push(B("Tại Nhật, nhóm nghề vận hành và quản lý CNTT có lương 6.098.000 yên/năm (khảo sát lương 2025, gồm làm thêm và thưởng) [17]. Cộng khoảng 16% phí bảo hiểm phía doanh nghiệp (y tế 4,925% tại Tokyo, hưu trí 9,15%, đóng góp hỗ trợ nuôi con, cùng bảo hiểm việc làm và tai nạn lao động) [22][23], một người tốn khoảng 589.000 yên/tháng, so với khoảng 160.500 yên cho chuyên viên giám sát cấp 1 tại Việt Nam."));
-body.push(B("Năng lực một vị trí trực suy ra từ giá Nhật: nếu dùng người trực tại Nhật, nhà cung cấp cần khoảng 147 khách hàng quy đổi mỗi vị trí chỉ để phần phí vận hành 20.000 yên bù lương. Mô hình lấy 100–200 khách hàng quy đổi, cơ sở 150."));
+body.push(B("Năng lực giám sát suy ra từ giá Nhật: nếu dùng người trực tại Nhật, nhà cung cấp cần khoảng 147 khách hàng quy đổi mỗi vị trí chỉ để phần phí vận hành 20.000 yên bù lương. Mô hình lấy 100–200 khách hàng quy đổi, cơ sở 150."));
 
 body.push(H1("7. Kết quả mô hình tài chính"));
 body.push(P("Với 1 đối tác, dự án chỉ hoàn vốn trong 3 năm ở kịch bản thuận lợi; kịch bản cơ sở có dòng tiền lũy kế âm 9,6 tỷ đồng sau 36 tháng và NPV âm 8,6 tỷ đồng."));
@@ -146,8 +146,8 @@ body.push(gap());
 body.push(P("\"Trên 1.000\" nghĩa là mỗi vị trí trực tăng thêm làm chi phí tăng nhiều hơn doanh thu nó mang lại. Ở kịch bản cơ sở, một vị trí trực 24/7 đạt công suất giả định (150 khách hàng quy đổi) tạo doanh thu 237 triệu đồng/tháng, biến phí 180 triệu đồng/tháng và số dư đảm phí 57 triệu đồng/tháng; phần này phải bù khoảng 216 triệu đồng chi phí cố định mỗi tháng."));
 
 body.push(H1("8. Rủi ro, giới hạn và việc cần kiểm chứng"));
-body.push(B("**Năng lực mỗi vị trí trực** chưa có số đo trực tiếp; là biến nhạy nhất của mô hình."));
-body.push(B("**Tỷ lệ chia doanh thu với đối tác, chi phí thiết lập, công cụ, lương điều phối viên song ngữ Việt – Nhật** là giả định, đã đánh dấu và chạy độ nhạy trong mô hình."));
+body.push(B("**Năng lực giám sát** chưa có số đo trực tiếp; là biến nhạy nhất của mô hình."));
+body.push(B("**Tỷ lệ chia doanh thu với đối tác, chi phí thiết lập, công cụ, lương điều phối viên song ngữ Việt – Nhật** là giả định, đã đánh dấu trong mô hình và đánh giá mức ảnh hưởng bằng phân tích độ nhạy."));
 body.push(B("**Tỷ lệ duy trì khách hàng sau 2 năm trợ cấp** chưa có số liệu."));
 body.push(B("**Dữ liệu cá nhân:** nếu nhóm vận hành tại Việt Nam xử lý dữ liệu cá nhân, việc chuyển giao phải đáp ứng quy định của Luật Bảo vệ thông tin cá nhân của Nhật (APPI) về cung cấp cho bên thứ ba ở nước ngoài: có sự đồng ý của người có dữ liệu, hoặc bên nhận có cơ chế bảo vệ tương đương (thường lập bằng hợp đồng) và bên chuyển giám sát việc thực hiện liên tục. Nhật ký kỹ thuật và cảnh báo không mặc nhiên là dữ liệu cá nhân, nên cần phân loại dữ liệu trước khi ký. Khách hàng có thể e ngại nhà cung cấp nước ngoài."));
 body.push(B("**Tỷ giá:** doanh thu bằng yên, chi phí bằng đồng; tỷ giá giảm xuống 145 đồng/yên làm số khách hàng quy đổi hòa vốn tăng từ 420 lên 600 ở giá 10.000 yên."));

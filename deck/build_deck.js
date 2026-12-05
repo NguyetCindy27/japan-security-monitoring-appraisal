@@ -55,7 +55,7 @@ pres.addSection({ title: "Đặt vấn đề" });
 {
   const s = pres.addSlide({ masterName: "COVER", sectionTitle: "Đặt vấn đề" });
   s.addText("MỞ RỘNG NĂNG LỰC GIÁM SÁT AN NINH MẠNG SANG THỊ TRƯỜNG NHẬT BẢN", { placeholder: "title" });
-  s.addText("Thẩm định phương án cung ứng dịch vụ với vai trò nhà thầu phụ cho nhà cung cấp dịch vụ an ninh mạng Nhật Bản: dòng tiền 36 tháng và ngưỡng dừng\nNgười thực hiện: Trần Ánh Nguyệt", { placeholder: "body" });
+  s.addText("Thẩm định phương án cung ứng dịch vụ với vai trò nhà thầu phụ cho nhà cung cấp dịch vụ an ninh mạng Nhật Bản\nNgười thực hiện: Trần Ánh Nguyệt", { placeholder: "body" });
 }
 
 // 1. Đặt vấn đề ------------------------------------------------------------------------------------
@@ -105,24 +105,25 @@ pres.addSection({ title: "Bối cảnh, dữ liệu và phương pháp" });
 {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Bối cảnh, dữ liệu và phương pháp" });
   head(s, "3. Dữ liệu và phương pháp");
-  const steps = [
-    ["Nhu cầu", "Khảo sát IPA, thống kê cảnh sát Nhật, số doanh nghiệp theo quy mô"],
-    ["Giá bán", "96 dịch vụ Otasuketai của IPA (11–12/2026); tách phần phí vận hành giám sát"],
-    ["Chi phí nhân sự", "Tin tuyển dụng, báo cáo lương Việt Nam; lương nhóm nghề tại Nhật"],
-    ["Năng lực vị trí trực", "Suy ra từ giá và lương tại Nhật (chưa có số đo trực tiếp)"],
-    ["Dòng tiền 36 tháng", "Thu bằng yên theo tỷ giá Vietcombank, chi bằng đồng"],
-    ["Kịch bản, độ nhạy", "Bất lợi, cơ sở, thuận lợi; bảng hòa vốn theo giá, năng lực, tỷ giá"],
+  const hd = (t) => ({ text: t, options: { bold: true, color: "FFFFFF", fill: { color: HEX.navy } } });
+  const st = (t) => ({ text: t, options: { bold: true, color: C.text2 } });
+  const rows = [
+    [hd("Bước"), hd("Cách làm"), hd("Dữ liệu")],
+    [st("1. Nhu cầu"), "Chia khách hàng tiềm năng theo quy mô doanh nghiệp, xét động lực mua của từng nhóm",
+     "Số vụ mã độc tống tiền năm 2025 (Sách trắng 2026, Cục Cảnh sát Quốc gia Nhật); tỷ lệ doanh nghiệp đã dùng dịch vụ Otasuketai (Khảo sát bảo mật doanh nghiệp vừa và nhỏ 2024, IPA); số doanh nghiệp theo quy mô (Thống kê số doanh nghiệp 2021, Cục Doanh nghiệp vừa và nhỏ Nhật)"],
+    [st("2. Giá thầu phụ"), "Lấy phần phí vận hành giám sát trong giá bán, trừ phần đối tác giữ lại cho bán hàng, chăm sóc khách hàng và lợi nhuận",
+     "Giá bán của 96 dịch vụ (Danh sách và trang so sánh dịch vụ Otasuketai, IPA, 11–12/2026)"],
+    [st("3. Chi phí nhân sự"), "Tính tổng chi phí sử dụng lao động của một chuyên viên giám sát tại Việt Nam, sau đó so với chi phí của một nhân sự vận hành CNTT tại Nhật",
+     "Lương chuyên viên giám sát tại Việt Nam (tin tuyển dụng trên Glints, CareerLink; Báo cáo lương IT 2024–2025, ITviec); lương nhóm nghề vận hành CNTT tại Nhật (job tag, Bộ Y tế, Lao động và Phúc lợi Nhật)"],
+    [st("4. Năng lực giám sát"), "Ước lượng số khách hàng mà một vị trí giám sát trực 24/7 phục vụ được",
+     "Phí vận hành giám sát (bước 2) và chi phí nhân sự tại Nhật (bước 3)"],
+    [st("5. Dòng tiền"), "Lập dòng tiền theo tháng trong 36 tháng; tính NPV, IRR, thời gian hoàn vốn",
+     "Tỷ giá yên (Vietcombank, 7–8/2026); kết quả bước 1–4"],
+    [st("6. Kịch bản và độ nhạy"), "So sánh 3 kịch bản; tính số khách hàng hòa vốn theo giá, năng lực giám sát, tỷ giá",
+     "Mô hình Excel lập từ bước 1–5"],
   ];
-  steps.forEach(([t, d], i) => {
-    const col = i % 3, row = Math.floor(i / 3);
-    const x = 0.5 + col * 3.05, y = 1.2 + row * 1.85;
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: 2.85, h: 1.65, rectRadius: 0.08, fill: { color: HEX.tint }, line: { color: HEX.tint }, objectName: `step-${i}-bg` });
-    s.addShape(pres.shapes.OVAL, { x: x + 0.15, y: y + 0.15, w: 0.42, h: 0.42, fill: { color: HEX.navy }, line: { color: HEX.navy }, objectName: `step-${i}-dot` });
-    T(s, String(i + 1), { x: x + 0.15, y: y + 0.15, w: 0.42, h: 0.42, fontSize: 13, bold: true, color: "FFFFFF", align: "center", valign: "middle", objectName: `step-${i}-n` });
-    T(s, t, { x: x + 0.68, y: y + 0.15, w: 2.05, h: 0.42, fontSize: 13, bold: true, color: C.text2, valign: "middle", objectName: `step-${i}-t` });
-    T(s, d, { x: x + 0.15, y: y + 0.7, w: 2.55, h: 0.85, fontSize: 11.5, valign: "top", objectName: `step-${i}-d` });
-  });
-  source(s, "Thông số chưa có nguồn trực tiếp là giả định (năng lực vị trí trực, tỷ lệ chia doanh thu, chi phí thiết lập, lương điều phối viên song ngữ Việt – Nhật), được đánh dấu trong mô hình Excel và kiểm tra bằng phân tích độ nhạy.");
+  s.addTable(rows, { x: 0.5, y: 1.05, w: 9.0, colW: [1.55, 3.05, 4.4], fontFace: "Arial", fontSize: 10, valign: "middle", margin: 0.05, border: { type: "solid", pt: 0.5, color: "D9D9D9" }, objectName: "method" });
+  source(s, "Thông số chưa có nguồn trực tiếp là giả định (năng lực giám sát, tỷ lệ chia doanh thu, chi phí thiết lập, lương điều phối viên song ngữ Việt – Nhật), được đánh dấu trong mô hình Excel và đánh giá mức ảnh hưởng bằng phân tích độ nhạy.");
 }
 
 // 4. Nhu cầu theo nhóm ------------------------------------------------------------------------------
@@ -160,7 +161,7 @@ pres.addSection({ title: "Kết quả phân tích" });
 // 6. Nhân sự ---------------------------------------------------------------------------------------
 {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Kết quả phân tích" });
-  head(s, "6. Chi phí nhân sự và năng lực vị trí trực");
+  head(s, "6. Chi phí nhân sự và năng lực giám sát");
   s.addChart(pres.charts.BAR, [{ name: "Tổng chi phí sử dụng lao động mỗi người mỗi tháng", labels: ["Chuyên viên trực tại Việt Nam", "Nhân sự vận hành CNTT tại Nhật"], values: [160500, 589000] }],
     chartBase({ x: 0.5, y: 1.1, w: 4.6, h: 2.35, barDir: "bar", chartColors: ["2F5597", "BFCBE0"], showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "#,##0", dataLabelColor: "262626", valAxisHidden: true, valGridLine: { style: "none" },
       showLegend: false, showTitle: true, title: "Tổng chi phí sử dụng lao động mỗi người mỗi tháng (yên)", titleFontSize: 12, titleColor: "1F3864", catAxisLabelFontSize: 11 }));
@@ -200,7 +201,7 @@ pres.addSection({ title: "Kết quả phân tích" });
   ];
   s.addTable(rows, { x: 6.6, y: 1.15, w: 2.9, colW: [0.74, 0.72, 0.72, 0.72], fontFace: "Arial", fontSize: 10, valign: "middle", margin: 0.05, border: { type: "solid", pt: 0.5, color: "D9D9D9" }, objectName: "scen" });
   T(s, "Trần vốn: 5 tỷ trong 12 tháng đầu, 15 tỷ toàn dự án. Kịch bản cơ sở trong trần nhưng chưa hoàn vốn; chỉ kịch bản thuận lợi hòa vốn hằng tháng từ tháng 9 (IRR 98%/năm, hoàn vốn có chiết khấu ở tháng 23). NPV 36 tháng, chiết khấu 10%/năm.", { x: 6.6, y: 2.6, w: 2.9, h: 2.2, fontSize: 11.5, valign: "top", objectName: "scen-note" });
-  source(s, "Nguồn: mô hình tài chính đi kèm, trang Dòng tiền. Kịch bản đổi đồng thời giá, tỷ giá, số khách, năng lực vị trí trực, lương và chi phí.");
+  source(s, "Nguồn: mô hình tài chính đi kèm, trang Dòng tiền. Kịch bản đổi đồng thời giá, tỷ giá, số khách, năng lực giám sát, lương và chi phí.");
 }
 
 // 8. Hòa vốn ---------------------------------------------------------------------------------------
@@ -228,7 +229,7 @@ pres.addSection({ title: "Kết luận" });
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Kết luận" });
   head(s, "9. Rủi ro và giới hạn");
   const items = [
-    ["Năng lực vị trí trực", "Chưa có số đo trực tiếp; là biến nhạy nhất của mô hình"],
+    ["Năng lực giám sát", "Chưa có số đo trực tiếp; là biến nhạy nhất của mô hình"],
     ["Thông số chưa có nguồn", "Tỷ lệ chia doanh thu, chi phí thiết lập, công cụ, lương điều phối viên song ngữ Việt – Nhật"],
     ["Duy trì khách hàng", "Chưa có số liệu sau khi hết 2 năm trợ cấp"],
     ["Dữ liệu cá nhân", "Chuyển dữ liệu cá nhân sang Việt Nam phải đáp ứng APPI: có sự đồng ý, hoặc cơ chế bảo vệ tương đương và giám sát liên tục; khách hàng có thể e ngại"],
