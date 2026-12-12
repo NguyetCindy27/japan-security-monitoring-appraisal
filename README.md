@@ -70,15 +70,62 @@ data/     Bảng giá Otasuketai 2026.csv (96 services), otasuketai_raw.py, anal
 charts/   cumulative cash-flow chart (PNG) in Vietnamese and English, used in the report
 ```
 
-Rebuild:
+## Rebuild
+
+The Excel model, report and deck are already in the repository; this is only needed to regenerate them. Requirements: Python 3.10 or newer and Node.js 18 or newer.
+
+### 0. Install the tools if they are missing
+
+Check first: `py --version` and `node --version` on Windows, `python3 --version` and `node --version` on macOS.
+
+**Windows (PowerShell):**
+
+```powershell
+winget install --id Python.Python.3.12 -e
+winget install --id OpenJS.NodeJS.LTS -e
+# Reopen PowerShell afterwards. Allow the venv activation script and npm to run (once per user):
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+If `winget` is not recognised, use the installers from [python.org](https://www.python.org/downloads/) (tick "Add python.exe to PATH") and [nodejs.org](https://nodejs.org/).
+
+**macOS (Terminal):**
 
 ```bash
-pip install openpyxl
+# Homebrew, if it is not installed yet (see brew.sh)
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+brew install python@3.12 node
+```
+
+### 1. Set up
+
+**Windows (PowerShell), from the repository folder:**
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1          # CMD: .venv\Scripts\activate.bat
+py -m pip install -r requirements.txt
 npm install docx pptxgenjs
-python model/build_model.py          # formulas only; open in Excel (or recalculate in LibreOffice) to see values
+```
+
+**macOS (Terminal), from the repository folder:**
+
+```bash
+python3.12 -m venv .venv              # or python3 if it is 3.10 or newer
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+npm install docx pptxgenjs
+```
+
+### 2. Build
+
+With the virtual environment active, the commands are the same on both systems (on Windows you can type `py` instead of `python`):
+
+```bash
+python model/build_model.py     # formulas only; open in Excel (or recalculate in LibreOffice) to see values
 node report/build_report.js "report/Báo cáo đầu tư mở rộng giám sát an ninh mạng sang Nhật Bản.docx"
 node deck/build_deck.js "deck/Slide mở rộng giám sát an ninh mạng sang Nhật Bản.pptx"
-python data/analyze.py
+python data/analyze.py          # price statistics for the 96 services
 ```
 
 ---
